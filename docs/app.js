@@ -553,6 +553,8 @@ document.getElementById("whatsappBtn")?.addEventListener("click", () => {
     alert("Agrega al menos un producto antes de enviar el pedido.");
     return;
   }
+  const customerName = document.getElementById("customerName")?.value.trim() || "";
+  const customerAddress = document.getElementById("customerAddress")?.value.trim() || "";
   const delivery = document.getElementById("deliverySelect")?.value || "Armenia";
   const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   const lines = state.cart.map(
@@ -563,9 +565,13 @@ document.getElementById("whatsappBtn")?.addEventListener("click", () => {
     "",
     ...lines,
     "",
+    customerName ? `Nombre: ${customerName}` : null,
+    customerAddress ? `Barrio / Dirección: ${customerAddress}` : null,
     `Entrega: ${delivery}`,
     `Total estimado: ${formatCOP(total)}`
-  ].join("\n");
+  ]
+    .filter((line) => line !== null)
+    .join("\n");
 
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   window.open(url, "_blank", "noopener,noreferrer");
