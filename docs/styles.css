@@ -574,11 +574,11 @@ select {
 }
 
 .card-visual {
-  height: 185px;
+  height: 190px;
   border-radius: 12px;
-  background: radial-gradient(circle at center, #ffffff 50%, #e9eef5 100%);
+  background: radial-gradient(circle at center, #ffffff 55%, #e9eef5 100%);
   border: 1px solid rgba(15, 23, 42, 0.08);
-  padding: 0.85rem;
+  padding: 1rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -591,21 +591,26 @@ select {
 }
 
 .kit-visual-duo img {
-  width: 46%;
-  max-height: 100%;
+  flex: 1 1 0;
+  min-width: 0;
+  width: 45%;
+  height: 100%;
+  max-height: 92%;
   object-fit: contain;
 }
 
 .card-visual img {
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  max-width: 94%;
+  max-height: 94%;
   object-fit: contain;
-  transition: transform 0.28s ease;
+  transition: transform 0.25s ease;
 }
 
 .card:hover .card-visual img,
 .kit-card:hover .card-visual img {
-  transform: scale(1.06);
+  transform: scale(1.03);
 }
 
 .card h3 {
@@ -1123,18 +1128,20 @@ select {
 
 .hero-thumb {
   flex: 1;
-  height: 62px;
+  min-width: 0;
+  height: 68px;
   border-radius: 10px;
   background: #fff;
-  padding: 0.35rem;
-  display: grid;
-  place-items: center;
+  padding: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
 .hero-thumb img {
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
@@ -1149,24 +1156,25 @@ select {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 0.55rem;
+  padding: 0.6rem;
   text-align: center;
 }
 
 .av-item-img {
-  height: 76px;
+  height: 96px;
   border-radius: 8px;
   background: #fff;
-  padding: 0.35rem;
-  display: grid;
-  place-items: center;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 0.45rem;
   overflow: hidden;
 }
 
 .av-item-img img {
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
@@ -1185,19 +1193,20 @@ select {
 }
 
 .budget-thumb {
-  width: 68px;
-  height: 56px;
+  width: 78px;
+  height: 68px;
   border-radius: 8px;
   background: #fff;
-  padding: 0.3rem;
-  display: grid;
-  place-items: center;
+  padding: 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
 .budget-thumb img {
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
