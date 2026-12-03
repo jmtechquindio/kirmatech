@@ -49,7 +49,7 @@ const PRODUCTS = [
     price: 62000,
     armeniaRef: "Mercado Armenia: $70.000 - $85.000",
     specs: "Carga rápida 22.5W, cables integrados USB-C / Lightning.",
-    image: "assets/products/powerbank.jpg",
+    image: "assets/products/1hora-10k.jpg",
     hot: false
   },
   {
@@ -59,7 +59,7 @@ const PRODUCTS = [
     price: 98000,
     armeniaRef: "Mercado Armenia: $115.000 - $135.000",
     specs: "Pantalla LED digital, 22.5W carga rápida, cables incorporados.",
-    image: "assets/products/powerbank.jpg",
+    image: "assets/products/1hora-20k.png",
     hot: true
   },
   {
@@ -69,7 +69,7 @@ const PRODUCTS = [
     price: 78000,
     armeniaRef: "Mercado Armenia: $95.000 - $115.000",
     specs: "HDMI 4K, 3 puertos USB 3.0, carga Power Delivery 100W.",
-    image: "assets/products/ugreen-hub.png",
+    image: "assets/products/ugreen-5en1.png",
     hot: true
   },
   {
@@ -79,7 +79,7 @@ const PRODUCTS = [
     price: 135000,
     armeniaRef: "Mercado Armenia: $155.000 - $180.000",
     specs: "HDMI 4K 60Hz, USB 3.0, lector SD/TF y PD 100W en aluminio.",
-    image: "assets/products/ugreen-hub.png",
+    image: "assets/products/ugreen-6en1.png",
     hot: false
   },
   {
@@ -109,7 +109,7 @@ const PRODUCTS = [
     price: 142000,
     armeniaRef: "Mercado Armenia: $155.000 - $175.000",
     specs: "90% menos ruido al teclear y hacer clic, receptor USB 2.4 GHz.",
-    image: "assets/products/logitech-mk120.png",
+    image: "assets/products/logitech-mk295.png",
     hot: true
   },
   {
@@ -182,7 +182,7 @@ const KITS = [
     name: "Kit Oficina Silenciosa",
     price: 209000,
     savings: "Ahorras $12.000 COP",
-    image: "assets/products/logitech-mk120.png",
+    image: "assets/products/logitech-mk295.png",
     items: [
       "Combo Inalámbrico Logitech MK295 SilentTouch",
       "Soporte Plegable de Aluminio para Portátil"
