@@ -607,6 +607,7 @@ function recommendByBudget(amount) {
     return {
       label: "Presupuesto base sugerido: $150.000",
       title: "Solo Proyector (Video Beam HD)",
+      images: ["assets/products/proyector-epson.jpg"],
       items: [
         "Proyector (Video Beam) listo para conectar por HDMI",
         "Por $150.000 completas el Kit Básico con Telón incluido",
@@ -619,6 +620,7 @@ function recommendByBudget(amount) {
     return {
       label: `Con ${formatCOP(amount)} te alcanza para:`,
       title: "Kit Básico: Proyector + Telón con trípode",
+      images: ["assets/products/proyector-epson.jpg", "assets/products/telon.webp"],
       items: [
         "Proyector (Video Beam HD) + cableado HDMI",
         "Telón con trípode para recinto cerrado",
@@ -631,6 +633,7 @@ function recommendByBudget(amount) {
     return {
       label: `Con ${formatCOP(amount)} te alcanza para:`,
       title: "Kit Proyección + Audio Opcional Básico",
+      images: ["assets/products/proyector-epson.jpg", "assets/products/telon.webp", "assets/products/cabina-activa.png"],
       items: [
         "Proyector (Video Beam HD) + Telón con trípode",
         "1 Parlante portable para refuerzo de audio en sala cerrada",
@@ -643,6 +646,7 @@ function recommendByBudget(amount) {
     return {
       label: `Con ${formatCOP(amount)} te alcanza para:`,
       title: "Kit Conferencia Completo (Proyección + Sonido)",
+      images: ["assets/products/proyector-epson.jpg", "assets/products/telon.webp", "assets/products/cabina-activa.png", "assets/products/microfono.jpg"],
       items: [
         "Proyector (Video Beam HD) + Telón con trípode",
         "1 Cabina activa con trípode para recinto cerrado",
@@ -655,6 +659,7 @@ function recommendByBudget(amount) {
     return {
       label: `Con ${formatCOP(amount)} te alcanza para:`,
       title: "Kit Asamblea / Auditorio Completo (80–200 personas)",
+      images: ["assets/products/proyector-epson.jpg", "assets/products/telon.webp", "assets/products/cabina-activa.png", "assets/products/microfono.jpg"],
       items: [
         "Proyector (Video Beam) + Telón con trípode",
         "2 Cabinas activas + consola mezcladora para claridad de voz",
@@ -666,6 +671,7 @@ function recommendByBudget(amount) {
   return {
     label: `Con ${formatCOP(amount)} te alcanza para:`,
     title: "Montaje Institucional Full + Operador Técnico Presencial",
+    images: ["assets/products/proyector-epson.jpg", "assets/products/telon.webp", "assets/products/cabina-activa.png", "assets/products/microfono.jpg", "assets/products/thinkpad-t480.jpg"],
     items: [
       "Proyector (Video Beam) + Telón con trípode + Portátil de apoyo",
       "2 Cabinas activas + consola + hasta 3 micrófonos (solapa y mano)",
@@ -681,6 +687,7 @@ if (budgetForm) {
   const eventTypeEl = document.getElementById("bEventType");
   const labelEl = document.getElementById("budgetTierLabel");
   const titleEl = document.getElementById("budgetTierTitle");
+  const imagesEl = document.getElementById("budgetTierImages");
   const itemsEl = document.getElementById("budgetTierItems");
   const noteEl = document.getElementById("budgetTierNote");
   const scheduleBtn = document.getElementById("scheduleBudgetBtn");
@@ -692,6 +699,11 @@ if (budgetForm) {
 
     labelEl.textContent = rec.label;
     titleEl.textContent = rec.title;
+    if (imagesEl && rec.images) {
+      imagesEl.innerHTML = rec.images
+        .map((src) => `<div class="budget-thumb"><img src="${src}" alt="${rec.title}" loading="lazy" /></div>`)
+        .join("");
+    }
     itemsEl.innerHTML = rec.items.map((item) => `<li>${item}</li>`).join("");
     noteEl.textContent = rec.note;
 
