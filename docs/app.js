@@ -250,6 +250,25 @@ const saveCart = () => {
   localStorage.setItem("kirma_cart", JSON.stringify(state.cart));
 };
 
+function showToast(itemName) {
+  let toast = document.getElementById("kirmaToast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "kirmaToast";
+    toast.className = "toast";
+    toast.innerHTML = `<span id="toastMsg"></span><button type="button" id="toastViewBtn">Ver pedido</button>`;
+    document.body.appendChild(toast);
+    document.getElementById("toastViewBtn").addEventListener("click", () => {
+      toast.classList.remove("show");
+      openDrawer();
+    });
+  }
+  document.getElementById("toastMsg").textContent = `✓ ${itemName} agregado`;
+  toast.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+}
+
 function addToCart(item) {
   const existing = state.cart.find((c) => c.id === item.id);
   if (existing) {
@@ -259,7 +278,13 @@ function addToCart(item) {
   }
   saveCart();
   renderCart();
-  openDrawer();
+  const badge = document.getElementById("cartCount");
+  if (badge) {
+    badge.classList.remove("bump");
+    void badge.offsetWidth;
+    badge.classList.add("bump");
+  }
+  showToast(item.name);
 }
 
 function updateQty(id, delta) {
@@ -282,7 +307,7 @@ function renderCardHTML(p) {
           ${p.hot ? `<span class="badge-hot">Más vendido</span>` : ""}
         </div>
         <div class="card-visual">
-          <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          <img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async" />
         </div>
         <h3>${p.name}</h3>
         <p class="card-specs">${p.specs}</p>
@@ -342,7 +367,19 @@ function renderProducts() {
   }
 
   if (list.length === 0) {
-    grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">No encontramos productos con ese filtro. Prueba otra búsqueda.</div>`;
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column: 1 / -1;">
+        <p>No encontramos productos con ese filtro.</p>
+        <button type="button" class="btn btn-secondary btn-sm" id="resetFiltersBtn">Limpiar filtros</button>
+      </div>`;
+    document.getElementById("resetFiltersBtn")?.addEventListener("click", () => {
+      state.category = "all";
+      state.search = "";
+      const searchEl = document.getElementById("searchInput");
+      if (searchEl) searchEl.value = "";
+      document.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p.dataset.category === "all"));
+      renderProducts();
+    });
     return;
   }
 
@@ -457,6 +494,7 @@ function renderCart() {
           <button class="qty-btn" type="button" data-dec="${item.id}">-</button>
           <strong>${item.qty}</strong>
           <button class="qty-btn" type="button" data-inc="${item.id}">+</button>
+          <button class="remove-btn" type="button" data-rem="${item.id}" aria-label="Eliminar ${item.name}">✕</button>
         </div>
       </div>
     `
@@ -468,6 +506,9 @@ function renderCart() {
   );
   itemsEl.querySelectorAll("[data-inc]").forEach((btn) =>
     btn.addEventListener("click", () => updateQty(btn.dataset.inc, 1))
+  );
+  itemsEl.querySelectorAll("[data-rem]").forEach((btn) =>
+    btn.addEventListener("click", () => updateQty(btn.dataset.rem, -999))
   );
 }
 
@@ -492,8 +533,13 @@ document.getElementById("openCartBtn")?.addEventListener("click", openDrawer);
 document.getElementById("closeCartBtn")?.addEventListener("click", closeDrawer);
 backdrop?.addEventListener("click", closeDrawer);
 
-document.getElementById("menuToggle")?.addEventListener("click", () => {
-  document.getElementById("mobileNav")?.classList.toggle("open");
+const menuToggleBtn = document.getElementById("menuToggle");
+menuToggleBtn?.addEventListener("click", () => {
+  const nav = document.getElementById("mobileNav");
+  if (!nav) return;
+  const isOpen = nav.classList.toggle("open");
+  menuToggleBtn.textContent = isOpen ? "✕" : "☰";
+  menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
 });
 
 document.getElementById("clearCartBtn")?.addEventListener("click", () => {
@@ -612,14 +658,27 @@ if (eventQuoteForm) {
   eventQuoteForm.addEventListener("submit", (e) => {
     e.preventDefault();
     updateQuoteUI(true);
+    resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 
   eventQuoteForm.addEventListener("change", () => {
-    updateQuoteUI(!resultBox.hidden);
+    updateQuoteUI(true);
   });
 
-  updateQuoteUI(false);
+  updateQuoteUI(true);
 }
+
+// Botón flotante de WhatsApp en todas las páginas
+(function injectWhatsAppFloat() {
+  if (document.querySelector(".wa-float")) return;
+  const a = document.createElement("a");
+  a.className = "wa-float";
+  a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola KIRMA-TECH, necesito información sobre sus productos o servicios en Armenia.")}`;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.textContent = "WhatsApp · 321 225 7107";
+  document.body.appendChild(a);
+})();
 
 renderFeatured();
 renderProducts();
