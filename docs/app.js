@@ -603,62 +603,62 @@ document.getElementById("sortSelect")?.addEventListener("change", (e) => {
 });
 
 function recommendByBudget(amount) {
-  if (amount < 90000) {
+  if (amount < 150000) {
     return {
-      label: "Presupuesto base sugerido desde $90.000",
-      title: "Opción Express / Reunión Pequeña (hasta 25 personas)",
+      label: "Presupuesto base sugerido: $150.000",
+      title: "Solo Proyector (Video Beam HD)",
       items: [
-        "1 Parlante portable para sala cerrada",
-        "1 Micrófono alámbrico o conexión Bluetooth/Auxiliar",
-        "Ideal si estás cerca de los $90.000 o requieres pocas horas"
+        "Proyector (Video Beam) listo para conectar por HDMI",
+        "Por $150.000 completas el Kit Básico con Telón incluido",
+        "Audio opcional según el tamaño del salón"
       ],
-      note: "Escríbenos por WhatsApp con tu presupuesto exacto y duración para buscar la mejor alternativa en Armenia."
+      note: "Escríbenos por WhatsApp para confirmar disponibilidad en Armenia."
     };
   }
-  if (amount < 140000) {
-    return {
-      label: `Con ${formatCOP(amount)} te alcanza para:`,
-      title: "Audio Esencial — Reunión o Capacitación (hasta 40 personas)",
-      items: [
-        "1 Parlante portable o cabina compacta en recinto cerrado",
-        "1 Micrófono inalámbrico de mano o alámbrico",
-        "Instalación y prueba de audio en Armenia casco urbano"
-      ],
-      note: "Si necesitas Proyector (Video Beam) + Telón, el paquete sube desde $210.000."
-    };
-  }
-  if (amount < 210000) {
+  if (amount < 200000) {
     return {
       label: `Con ${formatCOP(amount)} te alcanza para:`,
-      title: "Sonido Profesional o Proyección — Capacitación (40–80 personas)",
+      title: "Kit Básico: Proyector + Telón con trípode",
       items: [
-        "1 Cabina activa de alta potencia con trípode",
-        "1 Micrófono de solapa (lavalier) o inalámbrico de mano",
-        "Opción de incluir Proyector (Video Beam) ajustando a tu necesidad"
+        "Proyector (Video Beam HD) + cableado HDMI",
+        "Telón con trípode para recinto cerrado",
+        "Audio opcional (parlante portable + micrófono desde $200.000)"
       ],
-      note: "Con $225.000 completas el combo con Proyector + Telón con trípode incluidos."
+      note: "La opción más práctica para presentaciones, capacitaciones y juntas donde ya hay buena acústica."
     };
   }
-  if (amount < 305000) {
+  if (amount < 250000) {
     return {
       label: `Con ${formatCOP(amount)} te alcanza para:`,
-      title: "Kit Conferencia Completo (Audio + Proyector + Telón)",
+      title: "Kit Proyección + Audio Opcional Básico",
       items: [
-        "1 Cabina activa + trípode para recinto cerrado",
-        "1 Micrófono inalámbrico o de solapa (lavalier)",
-        "Proyector (Video Beam HD) + Telón con trípode + cables HDMI/Audio"
+        "Proyector (Video Beam HD) + Telón con trípode",
+        "1 Parlante portable para refuerzo de audio en sala cerrada",
+        "1 Micrófono alámbrico o inalámbrico opcional"
       ],
-      note: "La opción más pedida en Armenia para conferencias, charlas y presentaciones."
+      note: "Ideal para capacitaciones y charlas de hasta 40 personas en Armenia."
     };
   }
-  if (amount < 440000) {
+  if (amount < 350000) {
+    return {
+      label: `Con ${formatCOP(amount)} te alcanza para:`,
+      title: "Kit Conferencia Completo (Proyección + Sonido)",
+      items: [
+        "Proyector (Video Beam HD) + Telón con trípode",
+        "1 Cabina activa con trípode para recinto cerrado",
+        "1 Micrófono inalámbrico de mano o de solapa (lavalier)"
+      ],
+      note: "Recomendado para conferencias y presentaciones de 40 a 80 personas."
+    };
+  }
+  if (amount < 500000) {
     return {
       label: `Con ${formatCOP(amount)} te alcanza para:`,
       title: "Kit Asamblea / Auditorio Completo (80–200 personas)",
       items: [
-        "2 Cabinas activas + consola mezcladora para máxima claridad de voz",
-        "2 Micrófonos (inalámbricos de mano / solapa / alámbrico para público)",
-        "Proyector (Video Beam) + Telón con trípode + montaje en Armenia"
+        "Proyector (Video Beam) + Telón con trípode",
+        "2 Cabinas activas + consola mezcladora para claridad de voz",
+        "2 Micrófonos (inalámbricos de mano / solapa / alámbrico para público)"
       ],
       note: "Ideal para asambleas de copropietarios, colegios e instituciones."
     };
@@ -667,8 +667,8 @@ function recommendByBudget(amount) {
     label: `Con ${formatCOP(amount)} te alcanza para:`,
     title: "Montaje Institucional Full + Operador Técnico Presencial",
     items: [
-      "2 Cabinas activas + consola mezcladora + hasta 3 micrófonos (solapa y mano)",
       "Proyector (Video Beam) + Telón con trípode + Portátil de apoyo",
+      "2 Cabinas activas + consola + hasta 3 micrófonos (solapa y mano)",
       "Operador técnico presencial durante toda la jornada del evento"
     ],
     note: "Cobertura completa sin preocupaciones técnicas en Armenia y municipios cercanos del Quindío."
