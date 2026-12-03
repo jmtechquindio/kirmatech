@@ -197,7 +197,7 @@ const RENTALS = [
     price: 115000,
     badge: "Recinto cerrado · Hasta 40 personas",
     unit: "Por jornada en Armenia",
-    image: "assets/products/cabina-activa.png",
+    image: "assets/products/cabina-activa.jpg",
     items: [
       "1 Parlante portable / cabina compacta",
       "1 Micrófono inalámbrico o alámbrico",
@@ -223,7 +223,7 @@ const RENTALS = [
     price: 310000,
     badge: "Asambleas & Propiedad Horizontal",
     unit: "Incluye montaje en Armenia",
-    image: "assets/products/cabina-activa.png",
+    image: "assets/products/cabina-activa.jpg",
     items: [
       "2 Cabinas activas + consola mezcladora",
       "2 Micrófonos (inalámbricos / alámbricos para público)",
@@ -654,8 +654,8 @@ if (budgetForm) {
     const micLabel = micEl.selectedOptions[0].dataset.label;
 
     const thumbs = ["assets/products/proyector-epson.jpg"];
-    if (screenVal > 0) thumbs.push("assets/products/telon.webp");
-    if (audioVal > 0) thumbs.push("assets/products/cabina-activa.png");
+    if (screenVal > 0) thumbs.push("assets/products/telon.jpg");
+    if (audioVal > 0) thumbs.push("assets/products/cabina-activa.jpg");
     if (micVal > 0) thumbs.push("assets/products/microfono.jpg");
 
     labelEl.textContent = `Sugerencia armada (Presupuesto ref: ${formatCOP(budget)})`;
