@@ -676,8 +676,8 @@ if (budgetForm) {
 
     noteEl.textContent =
       total > budget && budget > 0
-        ? `Esta configuración suma ${formatCOP(total)}. Puedes quitar algún opcional o ajustar en WhatsApp.`
-        : "Instalación y prueba en recinto cerrado en Armenia (sujeto a disponibilidad).";
+        ? `Esta configuración suma ${formatCOP(total)}. Puedes quitar algún opcional o ajustar en WhatsApp. Nota: Eventos fuera de Armenia (otro municipio o ciudad) tienen sobrecosto adicional por transporte.`
+        : "Instalación y prueba en recinto cerrado en Armenia casco urbano. Nota: Si el evento es en otro municipio o ciudad, aplica sobrecosto adicional por transporte.";
 
     const msgLines = [
       "Hola KIRMA-TECH, quiero agendar este servicio audiovisual (recinto cerrado):",
@@ -685,7 +685,8 @@ if (budgetForm) {
       ...listItems.map((i) => `• ${i}`),
       "",
       `Presupuesto aproximado: ${formatCOP(budget)}`,
-      `Total configuración: ${formatCOP(total)}`
+      `Total configuración base Armenia: ${formatCOP(total)}`,
+      "(Nota: si es en otro municipio o ciudad, consultar sobrecosto de transporte)"
     ];
     scheduleBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgLines.join("\n"))}`;
   };
