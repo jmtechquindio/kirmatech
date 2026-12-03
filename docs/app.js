@@ -160,7 +160,7 @@ const KITS = [
     name: "Kit Home Office Armenia",
     price: 145000,
     savings: "Ahorras $12.000 COP",
-    image: "assets/products/soporte-aluminio.png",
+    images: ["assets/products/soporte-aluminio.png", "assets/products/ugreen-5en1.png"],
     items: [
       "Soporte Plegable de Aluminio para Portátil",
       "Hub USB-C Ugreen 5 en 1 (HDMI 4K + PD)"
@@ -171,7 +171,7 @@ const KITS = [
     name: "Kit Movilidad Total",
     price: 148000,
     savings: "Ahorras $12.000 COP",
-    image: "assets/products/redmi-buds-6-play.png",
+    images: ["assets/products/1hora-20k.png", "assets/products/redmi-buds-6-play.png"],
     items: [
       "Power Bank 1Hora 20.000 mAh Pro",
       "Xiaomi Redmi Buds 6 Play"
@@ -182,7 +182,7 @@ const KITS = [
     name: "Kit Oficina Silenciosa",
     price: 209000,
     savings: "Ahorras $12.000 COP",
-    image: "assets/products/logitech-mk295.png",
+    images: ["assets/products/logitech-mk295.png", "assets/products/soporte-aluminio.png"],
     items: [
       "Combo Inalámbrico Logitech MK295 SilentTouch",
       "Soporte Plegable de Aluminio para Portátil"
@@ -397,8 +397,8 @@ function renderKits() {
         <div class="card-top">
           <span class="badge-hot">${kit.savings}</span>
         </div>
-        <div class="card-visual">
-          <img src="${kit.image}" alt="${kit.name}" loading="lazy" />
+        <div class="card-visual kit-visual-duo">
+          ${kit.images.map((src) => `<img src="${src}" alt="${kit.name}" loading="lazy" decoding="async" />`).join("")}
         </div>
         <h3>${kit.name}</h3>
         <ul class="kit-list">
