@@ -26,8 +26,8 @@ const PRODUCTS = [
     id: "lenovo-gm2-pro",
     name: "Audífonos Lenovo Thinkplus GM2 Pro",
     category: "Audio & Movilidad",
-    price: 45000,
-    armeniaRef: "Mercado Armenia: $55.000 - $65.000",
+    price: 49000,
+    armeniaRef: "Entrega hoy en Armenia · Garantía local",
     specs: "TWS Bluetooth 5.3, modo baja latencia gaming, estuche LED.",
     image: "assets/products/lenovo-gm2-pro.webp",
     hot: true
@@ -36,8 +36,8 @@ const PRODUCTS = [
     id: "xiaomi-buds-play",
     name: "Xiaomi Redmi Buds 6 Play",
     category: "Audio & Movilidad",
-    price: 62000,
-    armeniaRef: "Mercado Armenia: $75.000 - $90.000",
+    price: 72000,
+    armeniaRef: "Entrega hoy en Armenia · Garantía local",
     specs: "Hasta 36h de batería con estuche, carga rápida, Bluetooth 5.4.",
     image: "assets/products/redmi-buds-6-play.png",
     hot: true
@@ -46,8 +46,8 @@ const PRODUCTS = [
     id: "1hora-pb-10k",
     name: "Power Bank 1Hora 10.000 mAh",
     category: "Energía & Carga",
-    price: 62000,
-    armeniaRef: "Mercado Armenia: $70.000 - $85.000",
+    price: 69000,
+    armeniaRef: "Entrega hoy en Armenia · Garantía local",
     specs: "Carga rápida 22.5W, cables integrados USB-C / Lightning.",
     image: "assets/products/1hora-10k.jpg",
     hot: false
@@ -56,8 +56,8 @@ const PRODUCTS = [
     id: "1hora-pb-20k",
     name: "Power Bank 1Hora 20.000 mAh Pro",
     category: "Energía & Carga",
-    price: 98000,
-    armeniaRef: "Mercado Armenia: $115.000 - $135.000",
+    price: 109000,
+    armeniaRef: "Entrega hoy en Armenia · Garantía local",
     specs: "Pantalla LED digital, 22.5W carga rápida, cables incorporados.",
     image: "assets/products/1hora-20k.png",
     hot: true
@@ -66,8 +66,8 @@ const PRODUCTS = [
     id: "ugreen-hub-5en1",
     name: "Hub USB-C Ugreen 5 en 1 (HDMI 4K)",
     category: "Conectividad",
-    price: 78000,
-    armeniaRef: "Mercado Armenia: $95.000 - $115.000",
+    price: 85000,
+    armeniaRef: "Entrega hoy en Armenia · Garantía local",
     specs: "HDMI 4K, 3 puertos USB 3.0, carga Power Delivery 100W.",
     image: "assets/products/ugreen-5en1.png",
     hot: true
@@ -76,8 +76,8 @@ const PRODUCTS = [
     id: "ugreen-hub-6en1",
     name: "Hub USB-C Ugreen 6 en 1 + Lector SD",
     category: "Conectividad",
-    price: 135000,
-    armeniaRef: "Mercado Armenia: $155.000 - $180.000",
+    price: 149000,
+    armeniaRef: "Entrega hoy en Armenia · Garantía local",
     specs: "HDMI 4K 60Hz, USB 3.0, lector SD/TF y PD 100W en aluminio.",
     image: "assets/products/ugreen-6en1.png",
     hot: false
@@ -86,8 +86,8 @@ const PRODUCTS = [
     id: "soporte-aluminio",
     name: "Soporte Plegable de Aluminio para Portátil",
     category: "Estación de Trabajo",
-    price: 79000,
-    armeniaRef: "Mercado Armenia: $90.000 - $115.000",
+    price: 69000,
+    armeniaRef: "Entrega hoy en Armenia · Garantía local",
     specs: "6 niveles de altura, aleación de aluminio, incluye funda.",
     image: "assets/products/soporte-aluminio.png",
     hot: true
@@ -96,8 +96,8 @@ const PRODUCTS = [
     id: "logitech-mk120",
     name: "Combo Teclado + Mouse Logitech MK120",
     category: "Estación de Trabajo",
-    price: 69000,
-    armeniaRef: "Mercado Armenia: $78.000 - $95.000",
+    price: 78000,
+    armeniaRef: "Entrega hoy en Armenia · Garantía local",
     specs: "Cableado USB Plug & Play, resistente a salpicaduras, uso oficina.",
     image: "assets/products/logitech-mk120.png",
     hot: false
@@ -106,8 +106,8 @@ const PRODUCTS = [
     id: "logitech-mk295",
     name: "Combo Inalámbrico Logitech MK295 SilentTouch",
     category: "Estación de Trabajo",
-    price: 142000,
-    armeniaRef: "Mercado Armenia: $155.000 - $175.000",
+    price: 158000,
+    armeniaRef: "Envío gratis en Armenia · Garantía local",
     specs: "90% menos ruido al teclear y hacer clic, receptor USB 2.4 GHz.",
     image: "assets/products/logitech-mk295.png",
     hot: true
@@ -116,8 +116,8 @@ const PRODUCTS = [
     id: "logitech-h390",
     name: "Diadema USB Logitech H390 con Micrófono",
     category: "Estación de Trabajo",
-    price: 98000,
-    armeniaRef: "Mercado Armenia: $115.000 - $140.000",
+    price: 112000,
+    armeniaRef: "Entrega hoy en Armenia · Garantía local",
     specs: "Micrófono con cancelación de ruido, control de volumen en cable.",
     image: "assets/products/logitech-h390.png",
     hot: false
@@ -126,8 +126,8 @@ const PRODUCTS = [
     id: "logitech-g203",
     name: "Mouse Gamer Logitech G203 LIGHTSYNC",
     category: "Estación de Trabajo",
-    price: 118000,
-    armeniaRef: "Mercado Armenia: $130.000 - $155.000",
+    price: 132000,
+    armeniaRef: "Entrega hoy en Armenia · Garantía local",
     specs: "Sensor 8.000 DPI, iluminación RGB configurable, 6 botones.",
     image: "assets/products/logitech-g203.png",
     hot: false
@@ -136,8 +136,8 @@ const PRODUCTS = [
     id: "redragon-kumara",
     name: "Teclado Mecánico Redragon Kumara K552",
     category: "Estación de Trabajo",
-    price: 185000,
-    armeniaRef: "Mercado Armenia: $205.000 - $235.000",
+    price: 205000,
+    armeniaRef: "Envío gratis en Armenia · Garantía local",
     specs: "Formato TKL compacto, switches mecánicos, retroiluminación.",
     image: "assets/products/redragon-kumara.png",
     hot: false
@@ -146,8 +146,8 @@ const PRODUCTS = [
     id: "ssd-kingston-500",
     name: "SSD Kingston NV2 / NV3 500GB M.2 NVMe",
     category: "Upgrades SSD",
-    price: 215000,
-    armeniaRef: "Mercado Armenia: $235.000 - $270.000",
+    price: 235000,
+    armeniaRef: "Envío gratis en Armenia · Garantía local",
     specs: "Acelera el arranque de Windows y programas hasta 5x vs disco mecánico.",
     image: "assets/products/kingston-nv3.jpg",
     hot: true
@@ -158,8 +158,8 @@ const KITS = [
   {
     id: "kit-home-office",
     name: "Kit Home Office Armenia",
-    price: 145000,
-    savings: "Ahorras $12.000 COP",
+    price: 150000,
+    savings: "Envío gratis + ahorro",
     images: ["assets/products/soporte-aluminio.png", "assets/products/ugreen-5en1.png"],
     items: [
       "Soporte Plegable de Aluminio para Portátil",
@@ -169,8 +169,8 @@ const KITS = [
   {
     id: "kit-movilidad",
     name: "Kit Movilidad Total",
-    price: 148000,
-    savings: "Ahorras $12.000 COP",
+    price: 165000,
+    savings: "Ahorras $16.000 + envío gratis",
     images: ["assets/products/1hora-20k.png", "assets/products/redmi-buds-6-play.png"],
     items: [
       "Power Bank 1Hora 20.000 mAh Pro",
@@ -180,8 +180,8 @@ const KITS = [
   {
     id: "kit-oficina-silenciosa",
     name: "Kit Oficina Silenciosa",
-    price: 209000,
-    savings: "Ahorras $12.000 COP",
+    price: 212000,
+    savings: "Ahorras $15.000 + envío gratis",
     images: ["assets/products/logitech-mk295.png", "assets/products/soporte-aluminio.png"],
     items: [
       "Combo Inalámbrico Logitech MK295 SilentTouch",
@@ -557,6 +557,12 @@ document.getElementById("whatsappBtn")?.addEventListener("click", () => {
   const customerAddress = document.getElementById("customerAddress")?.value.trim() || "";
   const delivery = document.getElementById("deliverySelect")?.value || "Armenia";
   const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const shippingNote =
+    delivery.includes("Domicilio en Armenia")
+      ? total >= 150000
+        ? "Domicilio en Armenia: GRATIS (compra >= $150.000)"
+        : "Domicilio en Armenia: $7.000 - $8.000 según zona (gratis desde $150.000)"
+      : `Entrega: ${delivery}`;
   const lines = state.cart.map(
     (item) => `• ${item.qty}x ${item.name} (${formatCOP(item.price * item.qty)})`
   );
@@ -567,8 +573,8 @@ document.getElementById("whatsappBtn")?.addEventListener("click", () => {
     "",
     customerName ? `Nombre: ${customerName}` : null,
     customerAddress ? `Barrio / Dirección: ${customerAddress}` : null,
-    `Entrega: ${delivery}`,
-    `Total estimado: ${formatCOP(total)}`
+    shippingNote,
+    `Subtotal productos: ${formatCOP(total)}`
   ]
     .filter((line) => line !== null)
     .join("\n");
