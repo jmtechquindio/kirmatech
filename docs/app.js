@@ -602,7 +602,7 @@ document.getElementById("sortSelect")?.addEventListener("change", (e) => {
   renderProducts();
 });
 
-const BASE_PROJECTOR_PRICE = 115000;
+const BASE_PROJECTOR_PRICE = 120000;
 
 function applyBudgetPresetToSelects(amount, screenEl, audioEl, micEl) {
   if (amount < 150000) {
