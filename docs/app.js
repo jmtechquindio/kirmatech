@@ -664,6 +664,9 @@ if (budgetForm) {
 
     labelEl.textContent = `Sugerencia armada (Presupuesto ref: ${formatCOP(budget)})`;
     titleEl.textContent = `Estimado: ${formatCOP(total)}`;
+    titleEl.classList.remove("price-pop");
+    void titleEl.offsetWidth;
+    titleEl.classList.add("price-pop");
     if (imagesEl) {
       imagesEl.innerHTML = thumbs
         .map((src) => `<div class="budget-thumb"><img src="${src}" alt="Equipo audiovisual" loading="lazy" /></div>`)
@@ -740,3 +743,32 @@ renderProducts();
 renderKits();
 renderRentals();
 renderCart();
+
+// Motion Graphics: Scroll Reveal con IntersectionObserver
+(function initScrollReveal() {
+  const targets = document.querySelectorAll(".card, .kit-card, .hub-card, .benefit, .av-item, .quote-box");
+  if (!targets.length) return;
+
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+  );
+
+  targets.forEach((el, idx) => {
+    el.classList.add("reveal");
+    el.style.transitionDelay = `${Math.min((idx % 4) * 55, 180)}ms`;
+    observer.observe(el);
+  });
+})();

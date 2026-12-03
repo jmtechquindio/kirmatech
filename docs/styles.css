@@ -117,6 +117,11 @@ select {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand:hover .brand-mark img {
+  transform: scale(1.08) rotate(-3deg);
 }
 
 .brand-text strong {
@@ -1271,6 +1276,121 @@ select {
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+
+/* Motion Graphics & Scroll Reveals */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ambientFloat {
+  0%, 100% {
+    background-position: 85% 5%, 12% 28%, 0 0;
+  }
+  50% {
+    background-position: 78% 12%, 18% 22%, 0 0;
+  }
+}
+
+@keyframes waPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55), 0 10px 26px rgba(16, 185, 129, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(16, 185, 129, 0), 0 10px 26px rgba(16, 185, 129, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0), 0 10px 26px rgba(16, 185, 129, 0.35);
+  }
+}
+
+@keyframes pricePop {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.7;
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+body {
+  animation: ambientFloat 16s ease-in-out infinite;
+}
+
+.hero .eyebrow,
+.hero h1,
+.hero p,
+.hero-actions,
+.hero .trust-row,
+.hero-panel {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero h1 { animation-delay: 0.06s; }
+.hero p { animation-delay: 0.12s; }
+.hero-actions { animation-delay: 0.18s; }
+.hero .trust-row { animation-delay: 0.24s; }
+.hero-panel { animation-delay: 0.18s; }
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+
+.btn-primary:hover::after {
+  transform: translateX(120%);
+}
+
+.wa-float {
+  animation: waPulse 3.2s infinite;
+}
+
+.price-pop {
+  animation: pricePop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (max-width: 920px) {
