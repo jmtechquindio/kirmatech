@@ -602,82 +602,134 @@ document.getElementById("sortSelect")?.addEventListener("change", (e) => {
   renderProducts();
 });
 
-function buildEventQuote() {
-  const soundEl = document.getElementById("qSoundBase");
-  const micsEl = document.getElementById("qMics");
-  const projEl = document.getElementById("qProjection");
-  const locEl = document.getElementById("qLocation");
-  const durEl = document.getElementById("qDuration");
-  const dateVal = document.getElementById("qDate")?.value || "";
-  const placeVal = document.getElementById("qPlace")?.value.trim() || "";
-  const extras = Array.from(document.querySelectorAll(".q-extra:checked"));
-
-  if (!soundEl || !micsEl || !projEl || !locEl || !durEl) return null;
-
-  const basePrice =
-    Number(soundEl.value) +
-    Number(micsEl.value) +
-    Number(projEl.value) +
-    Number(locEl.value) +
-    Number(durEl.value);
-  const extrasPrice = extras.reduce((sum, el) => sum + Number(el.value), 0);
-  const total = basePrice + extrasPrice;
-
-  const selectedLabels = [
-    soundEl.selectedOptions[0].dataset.label,
-    micsEl.selectedOptions[0].dataset.label,
-    projEl.selectedOptions[0].dataset.label,
-    locEl.selectedOptions[0].dataset.label,
-    durEl.selectedOptions[0].dataset.label,
-    ...extras.map((el) => el.dataset.label)
-  ];
-
-  const msgLines = [
-    "Hola KIRMA-TECH, quiero agendar y confirmar esta cotización audiovisual (recinto cerrado):",
-    "",
-    ...selectedLabels.map((l) => `• ${l}`),
-    dateVal ? `• Fecha: ${dateVal}` : null,
-    placeVal ? `• Lugar: ${placeVal}` : null,
-    "",
-    `Estimado en web: ${formatCOP(total)} (sujeto a disponibilidad)`
-  ].filter(Boolean);
-
+function recommendByBudget(amount) {
+  if (amount < 90000) {
+    return {
+      label: "Presupuesto base sugerido desde $90.000",
+      title: "Opción Express / Reunión Pequeña (hasta 25 personas)",
+      items: [
+        "1 Parlante portable para sala cerrada",
+        "1 Micrófono alámbrico o conexión Bluetooth/Auxiliar",
+        "Ideal si estás cerca de los $90.000 o requieres pocas horas"
+      ],
+      note: "Escríbenos por WhatsApp con tu presupuesto exacto y duración para buscar la mejor alternativa en Armenia."
+    };
+  }
+  if (amount < 140000) {
+    return {
+      label: `Con ${formatCOP(amount)} te alcanza para:`,
+      title: "Audio Esencial — Reunión o Capacitación (hasta 40 personas)",
+      items: [
+        "1 Parlante portable o cabina compacta en recinto cerrado",
+        "1 Micrófono inalámbrico de mano o alámbrico",
+        "Instalación y prueba de audio en Armenia casco urbano"
+      ],
+      note: "Si necesitas Proyector (Video Beam) + Telón, el paquete sube desde $210.000."
+    };
+  }
+  if (amount < 210000) {
+    return {
+      label: `Con ${formatCOP(amount)} te alcanza para:`,
+      title: "Sonido Profesional o Proyección — Capacitación (40–80 personas)",
+      items: [
+        "1 Cabina activa de alta potencia con trípode",
+        "1 Micrófono de solapa (lavalier) o inalámbrico de mano",
+        "Opción de incluir Proyector (Video Beam) ajustando a tu necesidad"
+      ],
+      note: "Con $225.000 completas el combo con Proyector + Telón con trípode incluidos."
+    };
+  }
+  if (amount < 305000) {
+    return {
+      label: `Con ${formatCOP(amount)} te alcanza para:`,
+      title: "Kit Conferencia Completo (Audio + Proyector + Telón)",
+      items: [
+        "1 Cabina activa + trípode para recinto cerrado",
+        "1 Micrófono inalámbrico o de solapa (lavalier)",
+        "Proyector (Video Beam HD) + Telón con trípode + cables HDMI/Audio"
+      ],
+      note: "La opción más pedida en Armenia para conferencias, charlas y presentaciones."
+    };
+  }
+  if (amount < 440000) {
+    return {
+      label: `Con ${formatCOP(amount)} te alcanza para:`,
+      title: "Kit Asamblea / Auditorio Completo (80–200 personas)",
+      items: [
+        "2 Cabinas activas + consola mezcladora para máxima claridad de voz",
+        "2 Micrófonos (inalámbricos de mano / solapa / alámbrico para público)",
+        "Proyector (Video Beam) + Telón con trípode + montaje en Armenia"
+      ],
+      note: "Ideal para asambleas de copropietarios, colegios e instituciones."
+    };
+  }
   return {
-    total,
-    summary: selectedLabels.join(" · "),
-    waUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgLines.join("\n"))}`
+    label: `Con ${formatCOP(amount)} te alcanza para:`,
+    title: "Montaje Institucional Full + Operador Técnico Presencial",
+    items: [
+      "2 Cabinas activas + consola mezcladora + hasta 3 micrófonos (solapa y mano)",
+      "Proyector (Video Beam) + Telón con trípode + Portátil de apoyo",
+      "Operador técnico presencial durante toda la jornada del evento"
+    ],
+    note: "Cobertura completa sin preocupaciones técnicas en Armenia y municipios cercanos del Quindío."
   };
 }
 
-const eventQuoteForm = document.getElementById("eventQuoteForm");
-if (eventQuoteForm) {
-  const scheduleBtn = document.getElementById("scheduleEventBtn");
-  const resultBox = document.getElementById("quoteResult");
-  const priceEl = document.getElementById("quoteTotalPrice");
-  const breakdownEl = document.getElementById("quoteBreakdown");
+const budgetForm = document.getElementById("budgetForm");
+if (budgetForm) {
+  const amountEl = document.getElementById("bAmount");
+  const eventTypeEl = document.getElementById("bEventType");
+  const dateEl = document.getElementById("bDate");
+  const placeEl = document.getElementById("bPlace");
+  const labelEl = document.getElementById("budgetTierLabel");
+  const titleEl = document.getElementById("budgetTierTitle");
+  const itemsEl = document.getElementById("budgetTierItems");
+  const noteEl = document.getElementById("budgetTierNote");
+  const scheduleBtn = document.getElementById("scheduleBudgetBtn");
+  const presets = document.getElementById("budgetPresets");
 
-  const updateQuoteUI = (showBox) => {
-    const quote = buildEventQuote();
-    if (!quote) return;
-    scheduleBtn.href = quote.waUrl;
-    if (showBox) {
-      priceEl.textContent = formatCOP(quote.total);
-      breakdownEl.textContent = `${quote.summary}. Valor estimado sujeto a disponibilidad de fecha y verificación de acceso en el lugar.`;
-      resultBox.hidden = false;
-    }
+  const updateBudgetUI = () => {
+    const amount = Math.max(0, Number(amountEl.value) || 0);
+    const rec = recommendByBudget(amount);
+
+    labelEl.textContent = rec.label;
+    titleEl.textContent = rec.title;
+    itemsEl.innerHTML = rec.items.map((item) => `<li>${item}</li>`).join("");
+    noteEl.textContent = rec.note;
+
+    const msgLines = [
+      "Hola KIRMA-TECH, cuento con este presupuesto para mi evento (recinto cerrado):",
+      "",
+      `• Presupuesto: ${formatCOP(amount)}`,
+      `• Tipo de evento: ${eventTypeEl.value}`,
+      `• Sugerencia web: ${rec.title}`,
+      dateEl.value ? `• Fecha: ${dateEl.value}` : null,
+      placeEl.value.trim() ? `• Lugar: ${placeEl.value.trim()}` : null,
+      "",
+      "¿Me confirmas disponibilidad para agendar?"
+    ].filter(Boolean);
+
+    scheduleBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgLines.join("\n"))}`;
   };
 
-  eventQuoteForm.addEventListener("submit", (e) => {
+  presets?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill");
+    if (!btn) return;
+    presets.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    amountEl.value = btn.dataset.budget;
+    updateBudgetUI();
+  });
+
+  budgetForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    updateQuoteUI(true);
-    resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    updateBudgetUI();
   });
 
-  eventQuoteForm.addEventListener("change", () => {
-    updateQuoteUI(true);
-  });
+  budgetForm.addEventListener("input", updateBudgetUI);
+  budgetForm.addEventListener("change", updateBudgetUI);
 
-  updateQuoteUI(true);
+  updateBudgetUI();
 }
 
 // Botón flotante de WhatsApp en todas las páginas

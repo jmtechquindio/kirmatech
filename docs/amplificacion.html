@@ -83,107 +83,79 @@
         <div class="quote-box" id="cotizadorEvento">
           <div class="quote-head">
             <div>
-              <span class="badge-hot">Cotizador instantáneo · Recinto cerrado</span>
-              <h3>Cotiza tu asamblea, conferencia o capacitación</h3>
-              <p>Selecciona parlantes, micrófonos (alámbrico, inalámbrico o de solapa), proyector y telón para calcular un estimado al instante.</p>
+              <span class="badge-hot">Asesor inteligente · Recinto cerrado</span>
+              <h3>¿Con cuánto presupuesto cuentas para tu evento?</h3>
+              <p>Cuéntanos tu presupuesto en pesos (COP) y te mostramos al instante el mejor montaje de sonido, micrófonos, proyector y telón que podemos armar para ti.</p>
             </div>
           </div>
 
-          <form id="eventQuoteForm" class="quote-form">
+          <form id="budgetForm" class="quote-form">
             <div class="quote-grid">
               <div class="field">
-                <label for="qSoundBase">1. Parlantes / Sonido (recinto cerrado)</label>
-                <select id="qSoundBase" class="delivery-select">
-                  <option value="90000" data-label="Parlante portable (reuniones hasta 35 personas)">Parlante portable (hasta 35 personas) — $90.000</option>
-                  <option value="120000" data-label="1 Cabina activa + trípode (capacitaciones 40-80 personas)">1 Cabina activa + trípode (40–80 personas) — $120.000</option>
-                  <option value="195000" data-label="2 Cabinas activas + consola mezcladora (asambleas 80-200 personas)">2 Cabinas activas + consola (80–200 personas) — $195.000</option>
+                <label for="bAmount">1. ¿Con cuánto cuentas? (COP)</label>
+                <input
+                  type="number"
+                  id="bAmount"
+                  class="delivery-select"
+                  min="50000"
+                  step="10000"
+                  value="220000"
+                  placeholder="Ej. 180000"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="bEventType">2. Tipo de evento (recinto cerrado)</label>
+                <select id="bEventType" class="delivery-select">
+                  <option value="Capacitación / Taller">Capacitación / Taller</option>
+                  <option value="Conferencia / Charla" selected>Conferencia / Charla</option>
+                  <option value="Asamblea de copropietarios">Asamblea de copropietarios</option>
+                  <option value="Junta / Reunión empresarial">Junta / Reunión empresarial</option>
                 </select>
               </div>
 
               <div class="field">
-                <label for="qMics">2. Micrófonos</label>
-                <select id="qMics" class="delivery-select">
-                  <option value="0" data-label="Sin micrófono">Sin micrófono — $0</option>
-                  <option value="15000" data-label="1 micrófono alámbrico">1 micrófono alámbrico — $15.000</option>
-                  <option value="25000" data-label="1 micrófono inalámbrico de mano" selected>1 micrófono inalámbrico de mano — $25.000</option>
-                  <option value="45000" data-label="2 micrófonos inalámbricos de mano">2 micrófonos inalámbricos de mano — $45.000</option>
-                  <option value="35000" data-label="1 micrófono de solapa (lavalier)">1 micrófono de solapa (lavalier) — $35.000</option>
-                  <option value="55000" data-label="Combo conferencia (1 solapa + 1 inalámbrico de mano)">Combo conferencia (1 solapa + 1 inalámbrico) — $55.000</option>
-                </select>
+                <label for="bDate">3. Fecha del evento (opcional)</label>
+                <input type="date" id="bDate" class="delivery-select" />
               </div>
 
               <div class="field">
-                <label for="qProjection">3. Proyector y Telón</label>
-                <select id="qProjection" class="delivery-select">
-                  <option value="0" data-label="Sin proyector ni telón">No necesito proyección — $0</option>
-                  <option value="80000" data-label="Proyector (Video Beam HD)">Solo Proyector (Video Beam) — +$80.000</option>
-                  <option value="115000" data-label="Proyector (Video Beam) + Telón con trípode">Proyector + Telón con trípode — +$115.000</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="qLocation">4. Ubicación en Quindío</label>
-                <select id="qLocation" class="delivery-select">
-                  <option value="0" data-label="Armenia casco urbano (transporte e instalación incluidos)">Armenia casco urbano — Incluido</option>
-                  <option value="35000" data-label="Municipio cercano en Quindío (Calarcá, Circasia, Montenegro, etc.)">Municipio cercano Quindío — +$35.000</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="qDuration">5. Duración del evento</label>
-                <select id="qDuration" class="delivery-select">
-                  <option value="0" data-label="Media jornada (hasta 4 horas)">Media jornada (hasta 4 horas) — Base</option>
-                  <option value="45000" data-label="Jornada completa (hasta 8 horas)">Jornada completa (hasta 8 horas) — +$45.000</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="qDate">6. Fecha del evento (opcional)</label>
-                <input type="date" id="qDate" class="delivery-select" />
-              </div>
-
-              <div class="field">
-                <label for="qPlace">7. Salón, auditorio o conjunto (opcional)</label>
-                <input type="text" id="qPlace" class="delivery-select" placeholder="Ej. Auditorio, salón social, sala de juntas..." />
+                <label for="bPlace">4. Salón, auditorio o municipio (opcional)</label>
+                <input type="text" id="bPlace" class="delivery-select" placeholder="Ej. Salón comunal en Armenia, Calarcá..." />
               </div>
             </div>
 
             <div class="extras-group">
-              <span class="extras-label">Adicionales opcionales:</span>
-              <div class="extras-checks">
-                <label class="check-pill">
-                  <input type="checkbox" class="q-extra" value="15000" data-label="Micrófono alámbrico adicional" />
-                  <span>Micrófono alámbrico extra (+$15.000)</span>
-                </label>
-                <label class="check-pill">
-                  <input type="checkbox" class="q-extra" value="40000" data-label="Portátil de apoyo + cables HDMI/Audio" />
-                  <span>Portátil de apoyo + HDMI (+$40.000)</span>
-                </label>
-                <label class="check-pill">
-                  <input type="checkbox" class="q-extra" value="140000" data-label="Operador técnico presencial" />
-                  <span>Operador técnico presencial (+$140.000)</span>
-                </label>
+              <span class="extras-label">Montos rápidos de referencia:</span>
+              <div class="filter-pills" id="budgetPresets">
+                <button type="button" class="pill" data-budget="115000">$115.000</button>
+                <button type="button" class="pill" data-budget="160000">$160.000</button>
+                <button type="button" class="pill active" data-budget="225000">$225.000</button>
+                <button type="button" class="pill" data-budget="320000">$320.000</button>
+                <button type="button" class="pill" data-budget="460000">$460.000+</button>
               </div>
             </div>
 
             <div class="quote-actions">
-              <button type="submit" class="btn btn-primary" id="calcQuoteBtn">Cotizar ahora</button>
+              <button type="submit" class="btn btn-primary" id="calcBudgetBtn">Ver sugerencia</button>
               <a
                 href="https://wa.me/573212257107"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-accent"
-                id="scheduleEventBtn"
+                id="scheduleBudgetBtn"
               >
-                Agendar evento por WhatsApp
+                Agendar esta opción por WhatsApp
               </a>
             </div>
 
-            <div class="quote-result" id="quoteResult" hidden>
+            <div class="quote-result" id="budgetResult">
               <div>
-                <span class="quote-result-label">Precio estimado para tu evento:</span>
-                <strong class="quote-result-price" id="quoteTotalPrice">$0</strong>
-                <p class="quote-result-note" id="quoteBreakdown"></p>
+                <span class="quote-result-label" id="budgetTierLabel">Recomendación KIRMA-TECH</span>
+                <strong class="quote-result-price" id="budgetTierTitle">Kit Conferencia + Proyector y Telón</strong>
+                <ul class="kit-list" id="budgetTierItems" style="margin:0.5rem 0 0.65rem;"></ul>
+                <p class="quote-result-note" id="budgetTierNote"></p>
               </div>
             </div>
           </form>
