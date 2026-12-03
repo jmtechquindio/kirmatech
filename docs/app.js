@@ -9,7 +9,7 @@ const PRODUCTS = [
     price: 1150000,
     armeniaRef: "Gama empresarial · Garantía local",
     specs: "Intel Core i5 8va Gen, 16GB RAM, SSD 512GB NVMe, pantalla 14\" Full HD.",
-    image: "assets/products/thinkpad-t480.jpg",
+    image: "assets/products/thinkpad-t480.png",
     hot: true
   },
   {
@@ -48,7 +48,7 @@ const PRODUCTS = [
     category: "Energía & Carga",
     price: 69000,
     armeniaRef: "Entrega hoy en Armenia · Garantía local",
-    specs: "Carga rápida 22.5W, cables integrados USB-C / Lightning.",
+    specs: "Carga rápida 22.5W, carga magnética inalámbrica y puerto USB-C.",
     image: "assets/products/1hora-10k.jpg",
     hot: false
   },
