@@ -679,8 +679,6 @@ const budgetForm = document.getElementById("budgetForm");
 if (budgetForm) {
   const amountEl = document.getElementById("bAmount");
   const eventTypeEl = document.getElementById("bEventType");
-  const dateEl = document.getElementById("bDate");
-  const placeEl = document.getElementById("bPlace");
   const labelEl = document.getElementById("budgetTierLabel");
   const titleEl = document.getElementById("budgetTierTitle");
   const itemsEl = document.getElementById("budgetTierItems");
@@ -703,11 +701,9 @@ if (budgetForm) {
       `• Presupuesto: ${formatCOP(amount)}`,
       `• Tipo de evento: ${eventTypeEl.value}`,
       `• Sugerencia web: ${rec.title}`,
-      dateEl.value ? `• Fecha: ${dateEl.value}` : null,
-      placeEl.value.trim() ? `• Lugar: ${placeEl.value.trim()}` : null,
       "",
       "¿Me confirmas disponibilidad para agendar?"
-    ].filter(Boolean);
+    ];
 
     scheduleBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgLines.join("\n"))}`;
   };
