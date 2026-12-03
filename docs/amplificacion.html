@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alquiler Audiovisual &amp; Amplificación | KIRMA-TECH Armenia</title>
+  <meta name="description" content="Alquiler de parlantes, proyector, telón y micrófonos para asambleas, conferencias y capacitaciones en Armenia, Quindío." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    Armenia, Quindío · Domicilio el mismo día y pago contra entrega local · WhatsApp: +57 321 225 7107
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">KT</div>
+        <div class="brand-text">
+          <strong>KIRMA-TECH</strong>
+          <span>Tecnología &amp; Audiovisual · Armenia</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="combos.html">Combos</a>
+        <a href="amplificacion.html" class="active">Alquiler AV</a>
+        <a href="armenia.html">Armenia &amp; Garantía</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-trigger" id="openCartBtn" type="button" aria-label="Abrir pedido">
+          <span>Mi Pedido</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menú">☰</button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo de Productos</a>
+      <a href="combos.html">Combos &amp; Kits</a>
+      <a href="amplificacion.html" class="active">Alquiler Audiovisual</a>
+      <a href="armenia.html">Cobertura Armenia &amp; Garantía</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="cat-tag">Recinto Cerrado · Armenia y Quindío</span>
+        <h1>Alquiler Audiovisual &amp; Amplificación</h1>
+        <p>Equipos listos para asambleas de copropietarios, conferencias, capacitaciones y juntas empresariales.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Paquetes sugeridos</h2>
+            <p>Soluciones armadas listas para instalar en tu salón o auditorio.</p>
+          </div>
+          <a
+            href="https://wa.me/573212257107?text=Hola%20KIRMA-TECH%2C%20quiero%20cotizar%20equipos%20para%20un%20evento%20en%20recinto%20cerrado."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-accent btn-sm"
+          >
+            WhatsApp directo (321 225 7107)
+          </a>
+        </div>
+
+        <div class="kits-grid" id="rentalGrid"></div>
+
+        <div class="quote-box" id="cotizadorEvento">
+          <div class="quote-head">
+            <div>
+              <span class="badge-hot">Cotizador instantáneo · Recinto cerrado</span>
+              <h3>Cotiza tu asamblea, conferencia o capacitación</h3>
+              <p>Selecciona parlantes, micrófonos (alámbrico, inalámbrico o de solapa), proyector y telón para calcular un estimado al instante.</p>
+            </div>
+          </div>
+
+          <form id="eventQuoteForm" class="quote-form">
+            <div class="quote-grid">
+              <div class="field">
+                <label for="qSoundBase">1. Parlantes / Sonido (recinto cerrado)</label>
+                <select id="qSoundBase" class="delivery-select">
+                  <option value="90000" data-label="Parlante portable (reuniones hasta 35 personas)">Parlante portable (hasta 35 personas) — $90.000</option>
+                  <option value="120000" data-label="1 Cabina activa + trípode (capacitaciones 40-80 personas)">1 Cabina activa + trípode (40–80 personas) — $120.000</option>
+                  <option value="195000" data-label="2 Cabinas activas + consola mezcladora (asambleas 80-200 personas)">2 Cabinas activas + consola (80–200 personas) — $195.000</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="qMics">2. Micrófonos</label>
+                <select id="qMics" class="delivery-select">
+                  <option value="0" data-label="Sin micrófono">Sin micrófono — $0</option>
+                  <option value="15000" data-label="1 micrófono alámbrico">1 micrófono alámbrico — $15.000</option>
+                  <option value="25000" data-label="1 micrófono inalámbrico de mano" selected>1 micrófono inalámbrico de mano — $25.000</option>
+                  <option value="45000" data-label="2 micrófonos inalámbricos de mano">2 micrófonos inalámbricos de mano — $45.000</option>
+                  <option value="35000" data-label="1 micrófono de solapa (lavalier)">1 micrófono de solapa (lavalier) — $35.000</option>
+                  <option value="55000" data-label="Combo conferencia (1 solapa + 1 inalámbrico de mano)">Combo conferencia (1 solapa + 1 inalámbrico) — $55.000</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="qProjection">3. Proyector y Telón</label>
+                <select id="qProjection" class="delivery-select">
+                  <option value="0" data-label="Sin proyector ni telón">No necesito proyección — $0</option>
+                  <option value="80000" data-label="Proyector (Video Beam HD)">Solo Proyector (Video Beam) — +$80.000</option>
+                  <option value="115000" data-label="Proyector (Video Beam) + Telón con trípode">Proyector + Telón con trípode — +$115.000</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="qLocation">4. Ubicación en Quindío</label>
+                <select id="qLocation" class="delivery-select">
+                  <option value="0" data-label="Armenia casco urbano (transporte e instalación incluidos)">Armenia casco urbano — Incluido</option>
+                  <option value="35000" data-label="Municipio cercano en Quindío (Calarcá, Circasia, Montenegro, etc.)">Municipio cercano Quindío — +$35.000</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="qDuration">5. Duración del evento</label>
+                <select id="qDuration" class="delivery-select">
+                  <option value="0" data-label="Media jornada (hasta 4 horas)">Media jornada (hasta 4 horas) — Base</option>
+                  <option value="45000" data-label="Jornada completa (hasta 8 horas)">Jornada completa (hasta 8 horas) — +$45.000</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="qDate">6. Fecha del evento (opcional)</label>
+                <input type="date" id="qDate" class="delivery-select" />
+              </div>
+
+              <div class="field">
+                <label for="qPlace">7. Salón, auditorio o conjunto (opcional)</label>
+                <input type="text" id="qPlace" class="delivery-select" placeholder="Ej. Auditorio, salón social, sala de juntas..." />
+              </div>
+            </div>
+
+            <div class="extras-group">
+              <span class="extras-label">Adicionales opcionales:</span>
+              <div class="extras-checks">
+                <label class="check-pill">
+                  <input type="checkbox" class="q-extra" value="15000" data-label="Micrófono alámbrico adicional" />
+                  <span>Micrófono alámbrico extra (+$15.000)</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" class="q-extra" value="40000" data-label="Portátil de apoyo + cables HDMI/Audio" />
+                  <span>Portátil de apoyo + HDMI (+$40.000)</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" class="q-extra" value="140000" data-label="Operador técnico presencial" />
+                  <span>Operador técnico presencial (+$140.000)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="quote-actions">
+              <button type="submit" class="btn btn-primary" id="calcQuoteBtn">Cotizar ahora</button>
+              <a
+                href="https://wa.me/573212257107"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-accent"
+                id="scheduleEventBtn"
+              >
+                Agendar evento por WhatsApp
+              </a>
+            </div>
+
+            <div class="quote-result" id="quoteResult" hidden>
+              <div>
+                <span class="quote-result-label">Precio estimado para tu evento:</span>
+                <strong class="quote-result-price" id="quoteTotalPrice">$0</strong>
+                <p class="quote-result-note" id="quoteBreakdown"></p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>KIRMA-TECH · kirma-tech.lat</strong>
+        <p>Armenia, Quindío, Colombia · Portátiles, Accesorios &amp; Alquiler Audiovisual</p>
+        <p>WhatsApp directo: <a href="https://wa.me/573212257107" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;">+57 321 225 7107</a></p>
+      </div>
+      <div>
+        <strong>Medios de pago</strong>
+        <p>Nequi · Daviplata · Bancolombia · Efectivo contra entrega en Armenia</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Tu Pedido KIRMA-TECH</h3>
+      <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Cerrar pedido">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <label for="deliverySelect" style="font-size:0.82rem;color:var(--text-muted);">Modalidad de entrega</label>
+      <select id="deliverySelect" class="delivery-select">
+        <option value="Domicilio en Armenia (Pago contra entrega / Nequi)">Domicilio en Armenia (Contra entrega / Nequi)</option>
+        <option value="Recoger en punto acordado - Armenia">Recoger en punto acordado - Armenia</option>
+        <option value="Envío nacional (Eje Cafetero / Colombia)">Envío nacional (Eje Cafetero / Colombia)</option>
+      </select>
+      <div class="total-row">
+        <span>Total estimado</span>
+        <span id="cartTotal">$0</span>
+      </div>
+      <button class="btn btn-accent" id="whatsappBtn" type="button">Enviar pedido por WhatsApp</button>
+      <button class="btn btn-secondary btn-sm" id="clearCartBtn" type="button">Vaciar pedido</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -9,7 +9,7 @@ const PRODUCTS = [
     price: 1150000,
     armeniaRef: "Gama empresarial · Garantía local",
     specs: "Intel Core i5 8va Gen, 16GB RAM, SSD 512GB NVMe, pantalla 14\" Full HD.",
-    icon: "💼",
+    image: "assets/products/thinkpad-t480.jpg",
     hot: true
   },
   {
@@ -19,7 +19,7 @@ const PRODUCTS = [
     price: 1380000,
     armeniaRef: "Gama empresarial · Garantía local",
     specs: "Intel Core i5 10ma/11va Gen, 16GB RAM, SSD 512GB, USB-C / HDMI.",
-    icon: "🖥️",
+    image: "assets/products/dell-latitude.png",
     hot: true
   },
   {
@@ -29,7 +29,7 @@ const PRODUCTS = [
     price: 45000,
     armeniaRef: "Mercado Armenia: $55.000 - $65.000",
     specs: "TWS Bluetooth 5.3, modo baja latencia gaming, estuche LED.",
-    icon: "🎧",
+    image: "assets/products/lenovo-gm2-pro.webp",
     hot: true
   },
   {
@@ -39,7 +39,7 @@ const PRODUCTS = [
     price: 62000,
     armeniaRef: "Mercado Armenia: $75.000 - $90.000",
     specs: "Hasta 36h de batería con estuche, carga rápida, Bluetooth 5.4.",
-    icon: "🎵",
+    image: "assets/products/redmi-buds-6-play.png",
     hot: true
   },
   {
@@ -49,7 +49,7 @@ const PRODUCTS = [
     price: 62000,
     armeniaRef: "Mercado Armenia: $70.000 - $85.000",
     specs: "Carga rápida 22.5W, cables integrados USB-C / Lightning.",
-    icon: "🔋",
+    image: "assets/products/powerbank.jpg",
     hot: false
   },
   {
@@ -59,7 +59,7 @@ const PRODUCTS = [
     price: 98000,
     armeniaRef: "Mercado Armenia: $115.000 - $135.000",
     specs: "Pantalla LED digital, 22.5W carga rápida, cables incorporados.",
-    icon: "⚡",
+    image: "assets/products/powerbank.jpg",
     hot: true
   },
   {
@@ -69,7 +69,7 @@ const PRODUCTS = [
     price: 78000,
     armeniaRef: "Mercado Armenia: $95.000 - $115.000",
     specs: "HDMI 4K, 3 puertos USB 3.0, carga Power Delivery 100W.",
-    icon: "🔌",
+    image: "assets/products/ugreen-hub.png",
     hot: true
   },
   {
@@ -79,7 +79,7 @@ const PRODUCTS = [
     price: 135000,
     armeniaRef: "Mercado Armenia: $155.000 - $180.000",
     specs: "HDMI 4K 60Hz, USB 3.0, lector SD/TF y PD 100W en aluminio.",
-    icon: "🧩",
+    image: "assets/products/ugreen-hub.png",
     hot: false
   },
   {
@@ -89,7 +89,7 @@ const PRODUCTS = [
     price: 79000,
     armeniaRef: "Mercado Armenia: $90.000 - $115.000",
     specs: "6 niveles de altura, aleación de aluminio, incluye funda.",
-    icon: "💻",
+    image: "assets/products/soporte-aluminio.png",
     hot: true
   },
   {
@@ -99,7 +99,7 @@ const PRODUCTS = [
     price: 69000,
     armeniaRef: "Mercado Armenia: $78.000 - $95.000",
     specs: "Cableado USB Plug & Play, resistente a salpicaduras, uso oficina.",
-    icon: "⌨️",
+    image: "assets/products/logitech-mk120.png",
     hot: false
   },
   {
@@ -109,7 +109,7 @@ const PRODUCTS = [
     price: 142000,
     armeniaRef: "Mercado Armenia: $155.000 - $175.000",
     specs: "90% menos ruido al teclear y hacer clic, receptor USB 2.4 GHz.",
-    icon: "🖱️",
+    image: "assets/products/logitech-mk120.png",
     hot: true
   },
   {
@@ -119,7 +119,7 @@ const PRODUCTS = [
     price: 98000,
     armeniaRef: "Mercado Armenia: $115.000 - $140.000",
     specs: "Micrófono con cancelación de ruido, control de volumen en cable.",
-    icon: "🎙️",
+    image: "assets/products/logitech-h390.png",
     hot: false
   },
   {
@@ -129,7 +129,7 @@ const PRODUCTS = [
     price: 118000,
     armeniaRef: "Mercado Armenia: $130.000 - $155.000",
     specs: "Sensor 8.000 DPI, iluminación RGB configurable, 6 botones.",
-    icon: "🎮",
+    image: "assets/products/logitech-g203.png",
     hot: false
   },
   {
@@ -139,7 +139,7 @@ const PRODUCTS = [
     price: 185000,
     armeniaRef: "Mercado Armenia: $205.000 - $235.000",
     specs: "Formato TKL compacto, switches mecánicos, retroiluminación.",
-    icon: "⚡",
+    image: "assets/products/redragon-kumara.png",
     hot: false
   },
   {
@@ -149,7 +149,7 @@ const PRODUCTS = [
     price: 215000,
     armeniaRef: "Mercado Armenia: $235.000 - $270.000",
     specs: "Acelera el arranque de Windows y programas hasta 5x vs disco mecánico.",
-    icon: "💾",
+    image: "assets/products/kingston-nv3.jpg",
     hot: true
   }
 ];
@@ -160,6 +160,7 @@ const KITS = [
     name: "Kit Home Office Armenia",
     price: 145000,
     savings: "Ahorras $12.000 COP",
+    image: "assets/products/soporte-aluminio.png",
     items: [
       "Soporte Plegable de Aluminio para Portátil",
       "Hub USB-C Ugreen 5 en 1 (HDMI 4K + PD)"
@@ -170,6 +171,7 @@ const KITS = [
     name: "Kit Movilidad Total",
     price: 148000,
     savings: "Ahorras $12.000 COP",
+    image: "assets/products/redmi-buds-6-play.png",
     items: [
       "Power Bank 1Hora 20.000 mAh Pro",
       "Xiaomi Redmi Buds 6 Play"
@@ -180,6 +182,7 @@ const KITS = [
     name: "Kit Oficina Silenciosa",
     price: 209000,
     savings: "Ahorras $12.000 COP",
+    image: "assets/products/logitech-mk120.png",
     items: [
       "Combo Inalámbrico Logitech MK295 SilentTouch",
       "Soporte Plegable de Aluminio para Portátil"
@@ -194,6 +197,7 @@ const RENTALS = [
     price: 115000,
     badge: "Recinto cerrado · Hasta 40 personas",
     unit: "Por jornada en Armenia",
+    image: "assets/products/cabina-activa.png",
     items: [
       "1 Parlante portable / cabina compacta",
       "1 Micrófono inalámbrico o alámbrico",
@@ -206,6 +210,7 @@ const RENTALS = [
     price: 225000,
     badge: "Charlas & Presentaciones",
     unit: "Por jornada en Armenia",
+    image: "assets/products/proyector-epson.jpg",
     items: [
       "1 Cabina activa + trípode + micrófono de solapa o mano",
       "Proyector (Video Beam) + Telón con trípode",
@@ -218,6 +223,7 @@ const RENTALS = [
     price: 310000,
     badge: "Asambleas & Propiedad Horizontal",
     unit: "Incluye montaje en Armenia",
+    image: "assets/products/cabina-activa.png",
     items: [
       "2 Cabinas activas + consola mezcladora",
       "2 Micrófonos (inalámbricos / alámbricos para público)",
@@ -267,8 +273,54 @@ function updateQty(id, delta) {
   renderCart();
 }
 
+function renderCardHTML(p) {
+  return `
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="cat-tag">${p.category}</span>
+          ${p.hot ? `<span class="badge-hot">Más vendido</span>` : ""}
+        </div>
+        <div class="card-visual">
+          <img src="${p.image}" alt="${p.name}" loading="lazy" />
+        </div>
+        <h3>${p.name}</h3>
+        <p class="card-specs">${p.specs}</p>
+      </div>
+      <div class="card-footer">
+        <div class="price-block">
+          <span class="price">${formatCOP(p.price)}</span>
+          <span class="compare">${p.armeniaRef}</span>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" data-add="${p.id}">
+          + Agregar
+        </button>
+      </div>
+    </article>
+  `;
+}
+
+function bindAddButtons(container) {
+  container.querySelectorAll("[data-add]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const product = PRODUCTS.find((p) => p.id === btn.dataset.add);
+      if (product) addToCart(product);
+    });
+  });
+}
+
+function renderFeatured() {
+  const grid = document.getElementById("featuredGrid");
+  if (!grid) return;
+  const featuredIds = ["thinkpad-t480-i5", "ugreen-hub-5en1", "xiaomi-buds-play", "1hora-pb-20k"];
+  const list = featuredIds.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+  grid.innerHTML = list.map(renderCardHTML).join("");
+  bindAddButtons(grid);
+}
+
 function renderProducts() {
   const grid = document.getElementById("productGrid");
+  if (!grid) return;
   const query = state.search.trim().toLowerCase();
 
   let list = PRODUCTS.filter((p) => {
@@ -290,52 +342,27 @@ function renderProducts() {
   }
 
   if (list.length === 0) {
-    grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">No encontramos accesorios con ese filtro. Prueba otra búsqueda.</div>`;
+    grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">No encontramos productos con ese filtro. Prueba otra búsqueda.</div>`;
     return;
   }
 
-  grid.innerHTML = list
-    .map(
-      (p) => `
-      <article class="card">
-        <div>
-          <div class="card-top">
-            <span class="cat-tag">${p.category}</span>
-            ${p.hot ? `<span class="badge-hot">Más vendido</span>` : ""}
-          </div>
-          <div class="card-visual" aria-hidden="true">${p.icon}</div>
-          <h3>${p.name}</h3>
-          <p class="card-specs">${p.specs}</p>
-        </div>
-        <div class="card-footer">
-          <div class="price-block">
-            <span class="price">${formatCOP(p.price)}</span>
-            <span class="compare">${p.armeniaRef}</span>
-          </div>
-          <button class="btn btn-primary btn-sm" type="button" data-add="${p.id}">
-            + Agregar
-          </button>
-        </div>
-      </article>
-    `
-    )
-    .join("");
-
-  grid.querySelectorAll("[data-add]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const product = PRODUCTS.find((p) => p.id === btn.dataset.add);
-      if (product) addToCart(product);
-    });
-  });
+  grid.innerHTML = list.map(renderCardHTML).join("");
+  bindAddButtons(grid);
 }
 
 function renderKits() {
   const kitsGrid = document.getElementById("kitsGrid");
+  if (!kitsGrid) return;
   kitsGrid.innerHTML = KITS.map(
     (kit) => `
     <article class="kit-card">
       <div>
-        <span class="badge-hot">${kit.savings}</span>
+        <div class="card-top">
+          <span class="badge-hot">${kit.savings}</span>
+        </div>
+        <div class="card-visual">
+          <img src="${kit.image}" alt="${kit.name}" loading="lazy" />
+        </div>
         <h3>${kit.name}</h3>
         <ul class="kit-list">
           ${kit.items.map((item) => `<li>${item}</li>`).join("")}
@@ -362,10 +389,50 @@ function renderKits() {
   });
 }
 
+function renderRentals() {
+  const rentalGrid = document.getElementById("rentalGrid");
+  if (!rentalGrid) return;
+  rentalGrid.innerHTML = RENTALS.map(
+    (r) => `
+    <article class="kit-card">
+      <div>
+        <div class="card-top">
+          <span class="badge-hot">${r.badge}</span>
+        </div>
+        <div class="card-visual">
+          <img src="${r.image}" alt="${r.name}" loading="lazy" />
+        </div>
+        <h3>${r.name}</h3>
+        <ul class="kit-list">
+          ${r.items.map((item) => `<li>${item}</li>`).join("")}
+        </ul>
+      </div>
+      <div class="card-footer">
+        <div class="price-block">
+          <span class="price">Desde ${formatCOP(r.price)}</span>
+          <span class="compare">${r.unit}</span>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" data-rental="${r.id}">
+          Cotizar / Agregar
+        </button>
+      </div>
+    </article>
+  `
+  ).join("");
+
+  rentalGrid.querySelectorAll("[data-rental]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const rental = RENTALS.find((r) => r.id === btn.dataset.rental);
+      if (rental) addToCart(rental);
+    });
+  });
+}
+
 function renderCart() {
   const countEl = document.getElementById("cartCount");
   const itemsEl = document.getElementById("cartItems");
   const totalEl = document.getElementById("cartTotal");
+  if (!countEl || !itemsEl || !totalEl) return;
 
   const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -374,7 +441,7 @@ function renderCart() {
   totalEl.textContent = formatCOP(totalPrice);
 
   if (state.cart.length === 0) {
-    itemsEl.innerHTML = `<div class="empty-state">Tu pedido está vacío. Agrega accesorios o combos del catálogo para cotizar o pedir por WhatsApp.</div>`;
+    itemsEl.innerHTML = `<div class="empty-state">Tu pedido está vacío. Agrega productos, kits o alquileres para enviar por WhatsApp.</div>`;
     return;
   }
 
@@ -408,33 +475,39 @@ const drawer = document.getElementById("cartDrawer");
 const backdrop = document.getElementById("drawerBackdrop");
 
 function openDrawer() {
+  if (!drawer || !backdrop) return;
   drawer.classList.add("open");
   backdrop.classList.add("open");
   drawer.setAttribute("aria-hidden", "false");
 }
 
 function closeDrawer() {
+  if (!drawer || !backdrop) return;
   drawer.classList.remove("open");
   backdrop.classList.remove("open");
   drawer.setAttribute("aria-hidden", "true");
 }
 
-document.getElementById("openCartBtn").addEventListener("click", openDrawer);
-document.getElementById("closeCartBtn").addEventListener("click", closeDrawer);
-backdrop.addEventListener("click", closeDrawer);
+document.getElementById("openCartBtn")?.addEventListener("click", openDrawer);
+document.getElementById("closeCartBtn")?.addEventListener("click", closeDrawer);
+backdrop?.addEventListener("click", closeDrawer);
 
-document.getElementById("clearCartBtn").addEventListener("click", () => {
+document.getElementById("menuToggle")?.addEventListener("click", () => {
+  document.getElementById("mobileNav")?.classList.toggle("open");
+});
+
+document.getElementById("clearCartBtn")?.addEventListener("click", () => {
   state.cart = [];
   saveCart();
   renderCart();
 });
 
-document.getElementById("whatsappBtn").addEventListener("click", () => {
+document.getElementById("whatsappBtn")?.addEventListener("click", () => {
   if (state.cart.length === 0) {
     alert("Agrega al menos un producto antes de enviar el pedido.");
     return;
   }
-  const delivery = document.getElementById("deliverySelect").value;
+  const delivery = document.getElementById("deliverySelect")?.value || "Armenia";
   const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   const lines = state.cart.map(
     (item) => `• ${item.qty}x ${item.name} (${formatCOP(item.price * item.qty)})`
@@ -452,7 +525,7 @@ document.getElementById("whatsappBtn").addEventListener("click", () => {
   window.open(url, "_blank", "noopener,noreferrer");
 });
 
-document.getElementById("categoryPills").addEventListener("click", (e) => {
+document.getElementById("categoryPills")?.addEventListener("click", (e) => {
   const pill = e.target.closest(".pill");
   if (!pill) return;
   document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
@@ -461,54 +534,15 @@ document.getElementById("categoryPills").addEventListener("click", (e) => {
   renderProducts();
 });
 
-document.getElementById("searchInput").addEventListener("input", (e) => {
+document.getElementById("searchInput")?.addEventListener("input", (e) => {
   state.search = e.target.value;
   renderProducts();
 });
 
-document.getElementById("sortSelect").addEventListener("change", (e) => {
+document.getElementById("sortSelect")?.addEventListener("change", (e) => {
   state.sort = e.target.value;
   renderProducts();
 });
-
-renderProducts();
-renderKits();
-renderRentals();
-renderCart();
-
-function renderRentals() {
-  const rentalGrid = document.getElementById("rentalGrid");
-  if (!rentalGrid) return;
-  rentalGrid.innerHTML = RENTALS.map(
-    (r) => `
-    <article class="kit-card">
-      <div>
-        <span class="badge-hot">${r.badge}</span>
-        <h3>${r.name}</h3>
-        <ul class="kit-list">
-          ${r.items.map((item) => `<li>${item}</li>`).join("")}
-        </ul>
-      </div>
-      <div class="card-footer">
-        <div class="price-block">
-          <span class="price">Desde ${formatCOP(r.price)}</span>
-          <span class="compare">${r.unit}</span>
-        </div>
-        <button class="btn btn-primary btn-sm" type="button" data-rental="${r.id}">
-          Cotizar / Agregar
-        </button>
-      </div>
-    </article>
-  `
-  ).join("");
-
-  rentalGrid.querySelectorAll("[data-rental]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const rental = RENTALS.find((r) => r.id === btn.dataset.rental);
-      if (rental) addToCart(rental);
-    });
-  });
-}
 
 function buildEventQuote() {
   const soundEl = document.getElementById("qSoundBase");
@@ -586,3 +620,9 @@ if (eventQuoteForm) {
 
   updateQuoteUI(false);
 }
+
+renderFeatured();
+renderProducts();
+renderKits();
+renderRentals();
+renderCart();

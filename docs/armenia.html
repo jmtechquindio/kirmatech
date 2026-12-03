@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Armenia &amp; Garantía | KIRMA-TECH</title>
+  <meta name="description" content="Cobertura de entregas en Armenia, Quindío, medios de pago y garantía directa KIRMA-TECH." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    Armenia, Quindío · Domicilio el mismo día y pago contra entrega local · WhatsApp: +57 321 225 7107
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">KT</div>
+        <div class="brand-text">
+          <strong>KIRMA-TECH</strong>
+          <span>Tecnología &amp; Audiovisual · Armenia</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="combos.html">Combos</a>
+        <a href="amplificacion.html">Alquiler AV</a>
+        <a href="armenia.html" class="active">Armenia &amp; Garantía</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-trigger" id="openCartBtn" type="button" aria-label="Abrir pedido">
+          <span>Mi Pedido</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menú">☰</button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo de Productos</a>
+      <a href="combos.html">Combos &amp; Kits</a>
+      <a href="amplificacion.html">Alquiler Audiovisual</a>
+      <a href="armenia.html" class="active">Cobertura Armenia &amp; Garantía</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="cat-tag">Atención local · Eje Cafetero</span>
+        <h1>Cobertura en Armenia &amp; Garantía</h1>
+        <p>Compra o alquila con respaldo cercano en Armenia, Quindío y envíos seguros a todo el país.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="benefits-grid">
+          <article class="benefit">
+            <h3>Entrega Rápida en Armenia</h3>
+            <p>Domicilios el mismo día en zona Centro, Norte, Unicentro, Plaza Flora y barrios cercanos. Pago contra entrega disponible.</p>
+          </article>
+          <article class="benefit">
+            <h3>Precios Competitivos Locales</h3>
+            <p>Referencias curadas por debajo o al nivel de grandes superficies en Armenia, sin esperar envíos largos de otras ciudades.</p>
+          </article>
+          <article class="benefit">
+            <h3>Garantía Local Sin Trámites</h3>
+            <p>Si un equipo o accesorio presenta falla de fábrica, respondemos directamente en Armenia sin devoluciones complicadas.</p>
+          </article>
+          <article class="benefit">
+            <h3>Asesoría Técnica Directa</h3>
+            <p>¿No sabes qué Hub USB-C, SSD o montaje de sonido necesita tu salón? Te asesoramos por WhatsApp antes de enviar.</p>
+          </article>
+        </div>
+
+        <div class="quote-box" style="margin-top:2rem;">
+          <div class="section-head" style="margin-bottom:0;">
+            <div>
+              <h2>¿Listo para hacer tu pedido o cotización?</h2>
+              <p>Escríbenos directamente a nuestro WhatsApp en Armenia: <strong>+57 321 225 7107</strong>.</p>
+            </div>
+            <a
+              href="https://wa.me/573212257107?text=Hola%20KIRMA-TECH%2C%20necesito%20asesor%C3%ADa%20en%20Armenia."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-accent"
+            >
+              Chatear por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>KIRMA-TECH · kirma-tech.lat</strong>
+        <p>Armenia, Quindío, Colombia · Portátiles, Accesorios &amp; Alquiler Audiovisual</p>
+        <p>WhatsApp directo: <a href="https://wa.me/573212257107" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;">+57 321 225 7107</a></p>
+      </div>
+      <div>
+        <strong>Medios de pago</strong>
+        <p>Nequi · Daviplata · Bancolombia · Efectivo contra entrega en Armenia</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Tu Pedido KIRMA-TECH</h3>
+      <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Cerrar pedido">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <label for="deliverySelect" style="font-size:0.82rem;color:var(--text-muted);">Modalidad de entrega</label>
+      <select id="deliverySelect" class="delivery-select">
+        <option value="Domicilio en Armenia (Pago contra entrega / Nequi)">Domicilio en Armenia (Contra entrega / Nequi)</option>
+        <option value="Recoger en punto acordado - Armenia">Recoger en punto acordado - Armenia</option>
+        <option value="Envío nacional (Eje Cafetero / Colombia)">Envío nacional (Eje Cafetero / Colombia)</option>
+      </select>
+      <div class="total-row">
+        <span>Total estimado</span>
+        <span id="cartTotal">$0</span>
+      </div>
+      <button class="btn btn-accent" id="whatsappBtn" type="button">Enviar pedido por WhatsApp</button>
+      <button class="btn btn-secondary btn-sm" id="clearCartBtn" type="button">Vaciar pedido</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

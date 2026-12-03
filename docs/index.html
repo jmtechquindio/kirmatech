@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KIRMA-TECH | Accesorios Tecnológicos en Armenia, Quindío</title>
-  <meta name="description" content="Accesorios tecnológicos de alta rotación en Armenia, Quindío: audífonos TWS, power banks, hubs USB-C, soportes de aluminio, combos Logitech y SSDs con garantía local." />
+  <title>KIRMA-TECH | Portátiles, Accesorios y Alquiler Audiovisual en Armenia</title>
+  <meta name="description" content="KIRMA-TECH en Armenia, Quindío: portátiles corporativos, accesorios tecnológicos de alta rotación y alquiler audiovisual para recintos cerrados." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -12,46 +12,58 @@
 </head>
 <body>
   <div class="topbar">
-    Armenia, Quindío · Domicilio el mismo día y pago contra entrega local · Envíos a toda Colombia
+    Armenia, Quindío · Domicilio el mismo día y pago contra entrega local · WhatsApp: +57 321 225 7107
   </div>
 
   <header class="header">
     <div class="container header-inner">
-      <a href="#inicio" class="brand">
+      <a href="index.html" class="brand">
         <div class="brand-mark">KT</div>
         <div class="brand-text">
           <strong>KIRMA-TECH</strong>
-          <span>Accesorios Tech · Armenia, Quindío</span>
+          <span>Tecnología &amp; Audiovisual · Armenia</span>
         </div>
       </a>
 
-      <nav class="nav">
-        <a href="#catalogo">Catálogo</a>
-        <a href="#combos">Combos</a>
-        <a href="#amplificacion">Amplificación</a>
-        <a href="#armenia">Armenia</a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="index.html" class="active">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="combos.html">Combos</a>
+        <a href="amplificacion.html">Alquiler AV</a>
+        <a href="armenia.html">Armenia &amp; Garantía</a>
       </nav>
 
-      <button class="cart-trigger" id="openCartBtn" type="button" aria-label="Abrir pedido">
-        <span>Mi Pedido</span>
-        <span class="cart-badge" id="cartCount">0</span>
-      </button>
+      <div class="header-actions">
+        <button class="cart-trigger" id="openCartBtn" type="button" aria-label="Abrir pedido">
+          <span>Mi Pedido</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menú">☰</button>
+      </div>
     </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil">
+      <a href="index.html" class="active">Inicio</a>
+      <a href="catalogo.html">Catálogo de Productos</a>
+      <a href="combos.html">Combos &amp; Kits</a>
+      <a href="amplificacion.html">Alquiler Audiovisual</a>
+      <a href="armenia.html">Cobertura Armenia &amp; Garantía</a>
+    </nav>
   </header>
 
-  <main id="inicio">
+  <main>
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow">Armenia, Quindío · Portátiles, Accesorios &amp; Sonido</div>
-          <h1>Tecnología confiable: <span>portátiles, accesorios y amplificación</span> en un solo lugar</h1>
+          <div class="eyebrow">Armenia, Quindío · Tecnología con respaldo local</div>
+          <h1>Portátiles, accesorios y <span>alquiler audiovisual</span> en un solo lugar</h1>
           <p>
-            En KIRMA-TECH combinamos portátiles corporativos probados (ThinkPad y Latitude), accesorios de alta rotación
-            (Logitech, Ugreen, Xiaomi, 1Hora, Kingston) y alquiler de equipos de amplificación para eventos en Armenia y el Quindío.
+            Equipamos tu trabajo, estudio y eventos en recinto cerrado en Armenia y el Quindío:
+            portátiles empresariales ThinkPad y Latitude, accesorios de alta rotación y montaje de sonido, proyector y telón.
           </p>
           <div class="hero-actions">
-            <a href="#catalogo" class="btn btn-primary">Explorar Catálogo</a>
-            <a href="#amplificacion" class="btn btn-secondary">Alquiler de Amplificación</a>
+            <a href="catalogo.html" class="btn btn-primary">Ver Catálogo Completo</a>
+            <a href="amplificacion.html" class="btn btn-secondary">Cotizar Evento / Asamblea</a>
           </div>
           <div class="trust-row">
             <span>✓ Entrega hoy en Armenia</span>
@@ -61,240 +73,81 @@
         </div>
 
         <aside class="hero-panel">
-          <h3>Lo más pedido esta semana</h3>
-          <p>Referencias de alta rotación seleccionadas para estudio, teletrabajo y movilidad en el Eje Cafetero.</p>
+          <h3>Resumen de precios en Armenia</h3>
+          <p>Referencias curadas frente al mercado local del Eje Cafetero.</p>
           <div class="mini-stats">
-            <div class="mini-stat">
+            <a href="catalogo.html" class="mini-stat">
               <strong>Desde $45.000</strong>
               <span>Audífonos TWS &amp; Gamer</span>
-            </div>
-            <div class="mini-stat">
+            </a>
+            <a href="catalogo.html" class="mini-stat">
               <strong>Desde $62.000</strong>
               <span>Power Banks 10k / 20k mAh</span>
-            </div>
-            <div class="mini-stat">
-              <strong>Desde $68.000</strong>
-              <span>Hubs USB-C 4K &amp; Soportes</span>
-            </div>
-            <div class="mini-stat">
-              <strong>Hasta 12% OFF</strong>
-              <span>En Kits Home Office</span>
-            </div>
+            </a>
+            <a href="catalogo.html" class="mini-stat">
+              <strong>Desde $1.150.000</strong>
+              <span>Portátiles ThinkPad &amp; Dell</span>
+            </a>
+            <a href="amplificacion.html" class="mini-stat">
+              <strong>Desde $115.000</strong>
+              <span>Alquiler Audio + Proyección</span>
+            </a>
           </div>
         </aside>
       </div>
     </section>
 
-    <section class="section" id="catalogo">
+    <section class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Catálogo de Accesorios</h2>
-            <p>Precios en pesos colombianos (COP) ajustados al mercado de Armenia, Quindío.</p>
+            <h2>Nuestras líneas de servicio</h2>
+            <p>Explora cada sección independiente según lo que necesites hoy.</p>
           </div>
         </div>
 
-        <div class="controls">
-          <div class="filter-pills" id="categoryPills">
-            <button class="pill active" data-category="all" type="button">Todos</button>
-            <button class="pill" data-category="Portátiles" type="button">Portátiles</button>
-            <button class="pill" data-category="Estación de Trabajo" type="button">Estación de Trabajo</button>
-            <button class="pill" data-category="Conectividad" type="button">Conectividad</button>
-            <button class="pill" data-category="Energía & Carga" type="button">Energía &amp; Carga</button>
-            <button class="pill" data-category="Audio & Movilidad" type="button">Audio &amp; Movilidad</button>
-            <button class="pill" data-category="Upgrades SSD" type="button">Upgrades SSD</button>
-          </div>
-
-          <div class="search-sort">
-            <input
-              type="search"
-              id="searchInput"
-              class="search-input"
-              placeholder="Buscar por marca o producto (ej. Ugreen, Logitech, Buds, SSD...)"
-              aria-label="Buscar productos"
-            />
-            <select id="sortSelect" class="sort-select" aria-label="Ordenar productos">
-              <option value="featured">Ordenar: Más populares</option>
-              <option value="price-asc">Precio: Menor a mayor</option>
-              <option value="price-desc">Precio: Mayor a menor</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="product-grid" id="productGrid"></div>
-      </div>
-    </section>
-
-    <section class="section" id="combos">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Combos &amp; Kits KIRMA-TECH</h2>
-            <p>Ahorra frente a la compra individual y recibe todo listo en un solo envío.</p>
-          </div>
-        </div>
-
-        <div class="kits-grid" id="kitsGrid"></div>
-      </div>
-    </section>
-
-    <section class="section" id="amplificacion">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Alquiler Audiovisual &amp; Amplificación (Recinto Cerrado)</h2>
-            <p>Equipos para asambleas, conferencias, capacitaciones, juntas y eventos institucionales en Armenia y el Quindío.</p>
-          </div>
-          <a
-            href="https://wa.me/573212257107?text=Hola%20KIRMA-TECH%2C%20quiero%20cotizar%20equipos%20para%20un%20evento%20en%20recinto%20cerrado."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-accent btn-sm"
-          >
-            Cotizar por WhatsApp (321 225 7107)
-          </a>
-        </div>
-
-        <div class="kits-grid" id="rentalGrid"></div>
-
-        <div class="quote-box" id="cotizadorEvento">
-          <div class="quote-head">
+        <div class="hub-grid">
+          <article class="hub-card">
             <div>
-              <span class="badge-hot">Cotizador instantáneo · Recinto cerrado</span>
-              <h3>Cotiza tu asamblea, conferencia o capacitación</h3>
-              <p>Selecciona parlantes, micrófonos (alámbrico, inalámbrico o de solapa), proyector y telón para calcular un estimado al instante.</p>
+              <span class="cat-tag">Venta Directa</span>
+              <h3>Catálogo de Accesorios y Portátiles</h3>
+              <p>ThinkPad, Dell Latitude, hubs USB-C Ugreen, combos Logitech, power banks 1Hora, audífonos Xiaomi y SSDs Kingston.</p>
             </div>
-          </div>
+            <a href="catalogo.html" class="btn btn-primary btn-sm">Ir al Catálogo →</a>
+          </article>
 
-          <form id="eventQuoteForm" class="quote-form">
-            <div class="quote-grid">
-              <div class="field">
-                <label for="qSoundBase">1. Parlantes / Sonido (recinto cerrado)</label>
-                <select id="qSoundBase" class="delivery-select">
-                  <option value="90000" data-label="Parlante portable (reuniones hasta 35 personas)">Parlante portable (hasta 35 personas) — $90.000</option>
-                  <option value="120000" data-label="1 Cabina activa + trípode (capacitaciones 40-80 personas)">1 Cabina activa + trípode (40–80 personas) — $120.000</option>
-                  <option value="195000" data-label="2 Cabinas activas + consola mezcladora (asambleas 80-200 personas)">2 Cabinas activas + consola (80–200 personas) — $195.000</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="qMics">2. Micrófonos</label>
-                <select id="qMics" class="delivery-select">
-                  <option value="0" data-label="Sin micrófono">Sin micrófono — $0</option>
-                  <option value="15000" data-label="1 micrófono alámbrico">1 micrófono alámbrico — $15.000</option>
-                  <option value="25000" data-label="1 micrófono inalámbrico de mano" selected>1 micrófono inalámbrico de mano — $25.000</option>
-                  <option value="45000" data-label="2 micrófonos inalámbricos de mano">2 micrófonos inalámbricos de mano — $45.000</option>
-                  <option value="35000" data-label="1 micrófono de solapa (lavalier)">1 micrófono de solapa (lavalier) — $35.000</option>
-                  <option value="55000" data-label="Combo conferencia (1 solapa + 1 inalámbrico de mano)">Combo conferencia (1 solapa + 1 inalámbrico) — $55.000</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="qProjection">3. Proyector y Telón</label>
-                <select id="qProjection" class="delivery-select">
-                  <option value="0" data-label="Sin proyector ni telón">No necesito proyección — $0</option>
-                  <option value="80000" data-label="Proyector (Video Beam HD)">Solo Proyector (Video Beam) — +$80.000</option>
-                  <option value="115000" data-label="Proyector (Video Beam) + Telón con trípode">Proyector + Telón con trípode — +$115.000</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="qLocation">4. Ubicación en Quindío</label>
-                <select id="qLocation" class="delivery-select">
-                  <option value="0" data-label="Armenia casco urbano (transporte e instalación incluidos)">Armenia casco urbano — Incluido</option>
-                  <option value="35000" data-label="Municipio cercano en Quindío (Calarcá, Circasia, Montenegro, etc.)">Municipio cercano Quindío — +$35.000</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="qDuration">5. Duración del evento</label>
-                <select id="qDuration" class="delivery-select">
-                  <option value="0" data-label="Media jornada (hasta 4 horas)">Media jornada (hasta 4 horas) — Base</option>
-                  <option value="45000" data-label="Jornada completa (hasta 8 horas)">Jornada completa (hasta 8 horas) — +$45.000</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="qDate">6. Fecha del evento (opcional)</label>
-                <input type="date" id="qDate" class="delivery-select" />
-              </div>
-
-              <div class="field">
-                <label for="qPlace">7. Salón, auditorio o conjunto (opcional)</label>
-                <input type="text" id="qPlace" class="delivery-select" placeholder="Ej. Auditorio, salón social, sala de juntas..." />
-              </div>
+          <article class="hub-card">
+            <div>
+              <span class="badge-hot">Ahorro en paquete</span>
+              <h3>Combos &amp; Kits Armados</h3>
+              <p>Soluciones listas para Home Office, oficina silenciosa o movilidad diaria con descuento frente a la compra individual.</p>
             </div>
+            <a href="combos.html" class="btn btn-secondary btn-sm">Ver Combos →</a>
+          </article>
 
-            <div class="extras-group">
-              <span class="extras-label">Adicionales opcionales:</span>
-              <div class="extras-checks">
-                <label class="check-pill">
-                  <input type="checkbox" class="q-extra" value="15000" data-label="Micrófono alámbrico adicional" />
-                  <span>Micrófono alámbrico extra (+$15.000)</span>
-                </label>
-                <label class="check-pill">
-                  <input type="checkbox" class="q-extra" value="40000" data-label="Portátil de apoyo + cables HDMI/Audio" />
-                  <span>Portátil de apoyo + HDMI (+$40.000)</span>
-                </label>
-                <label class="check-pill">
-                  <input type="checkbox" class="q-extra" value="140000" data-label="Operador técnico presencial" />
-                  <span>Operador técnico presencial (+$140.000)</span>
-                </label>
-              </div>
+          <article class="hub-card">
+            <div>
+              <span class="cat-tag">Recinto Cerrado</span>
+              <h3>Alquiler Audiovisual &amp; Amplificación</h3>
+              <p>Parlantes portables, cabinas, proyector, telón y micrófonos (alámbricos, inalámbricos y de solapa) con cotizador instantáneo.</p>
             </div>
-
-            <div class="quote-actions">
-              <button type="submit" class="btn btn-primary" id="calcQuoteBtn">Cotizar ahora</button>
-              <a
-                href="https://wa.me/573212257107"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-accent"
-                id="scheduleEventBtn"
-              >
-                Agendar evento por WhatsApp
-              </a>
-            </div>
-
-            <div class="quote-result" id="quoteResult" hidden>
-              <div>
-                <span class="quote-result-label">Precio estimado para tu evento:</span>
-                <strong class="quote-result-price" id="quoteTotalPrice">$0</strong>
-                <p class="quote-result-note" id="quoteBreakdown"></p>
-              </div>
-            </div>
-          </form>
+            <a href="amplificacion.html" class="btn btn-accent btn-sm">Cotizar Evento →</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="armenia">
+    <section class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>¿Por qué comprar en KIRMA-TECH?</h2>
-            <p>Servicio cercano en Armenia, Quindío con estándares de tienda especializada.</p>
+            <h2>Destacados de la semana</h2>
+            <p>Los productos más pedidos en Armenia, Quindío.</p>
           </div>
+          <a href="catalogo.html" class="btn btn-secondary btn-sm">Ver los 15 productos</a>
         </div>
 
-        <div class="benefits-grid">
-          <article class="benefit">
-            <h3>Entrega Rápida en Armenia</h3>
-            <p>Domicilios el mismo día en zona Centro, Norte, Unicentro, Plaza Flora y barrios cercanos. Pago contra entrega disponible.</p>
-          </article>
-          <article class="benefit">
-            <h3>Precios Competitivos Locales</h3>
-            <p>Referencias curadas por debajo o al nivel de grandes superficies en Armenia, sin esperar envíos largos de otras ciudades.</p>
-          </article>
-          <article class="benefit">
-            <h3>Garantía Local Sin Trámites</h3>
-            <p>Si un accesorio presenta falla de fábrica, respondemos directamente en Armenia sin devoluciones complicadas.</p>
-          </article>
-          <article class="benefit">
-            <h3>Asesoría para tu Equipo</h3>
-            <p>¿No sabes qué Hub USB-C o SSD es compatible con tu portátil? Te confirmamos compatibilidad antes de enviarlo.</p>
-          </article>
-        </div>
+        <div class="product-grid" id="featuredGrid"></div>
       </div>
     </section>
   </main>
@@ -303,7 +156,7 @@
     <div class="container footer-grid">
       <div>
         <strong>KIRMA-TECH · kirma-tech.lat</strong>
-        <p>Armenia, Quindío, Colombia · Portátiles, Accesorios &amp; Alquiler de Amplificación</p>
+        <p>Armenia, Quindío, Colombia · Portátiles, Accesorios &amp; Alquiler Audiovisual</p>
         <p>WhatsApp directo: <a href="https://wa.me/573212257107" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;">+57 321 225 7107</a></p>
       </div>
       <div>
@@ -313,16 +166,13 @@
     </div>
   </footer>
 
-  <!-- Cart Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="cartDrawer" aria-hidden="true">
     <div class="drawer-head">
       <h3>Tu Pedido KIRMA-TECH</h3>
       <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Cerrar pedido">✕</button>
     </div>
-
     <div class="drawer-body" id="cartItems"></div>
-
     <div class="drawer-foot">
       <label for="deliverySelect" style="font-size:0.82rem;color:var(--text-muted);">Modalidad de entrega</label>
       <select id="deliverySelect" class="delivery-select">
@@ -330,12 +180,10 @@
         <option value="Recoger en punto acordado - Armenia">Recoger en punto acordado - Armenia</option>
         <option value="Envío nacional (Eje Cafetero / Colombia)">Envío nacional (Eje Cafetero / Colombia)</option>
       </select>
-
       <div class="total-row">
         <span>Total estimado</span>
         <span id="cartTotal">$0</span>
       </div>
-
       <button class="btn btn-accent" id="whatsappBtn" type="button">Enviar pedido por WhatsApp</button>
       <button class="btn btn-secondary btn-sm" id="clearCartBtn" type="button">Vaciar pedido</button>
     </div>

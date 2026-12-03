@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo | KIRMA-TECH Armenia</title>
+  <meta name="description" content="Catálogo de portátiles corporativos y accesorios tecnológicos en Armenia, Quindío con precios competitivos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    Armenia, Quindío · Domicilio el mismo día y pago contra entrega local · WhatsApp: +57 321 225 7107
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">KT</div>
+        <div class="brand-text">
+          <strong>KIRMA-TECH</strong>
+          <span>Tecnología &amp; Audiovisual · Armenia</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html" class="active">Catálogo</a>
+        <a href="combos.html">Combos</a>
+        <a href="amplificacion.html">Alquiler AV</a>
+        <a href="armenia.html">Armenia &amp; Garantía</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-trigger" id="openCartBtn" type="button" aria-label="Abrir pedido">
+          <span>Mi Pedido</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menú">☰</button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html" class="active">Catálogo de Productos</a>
+      <a href="combos.html">Combos &amp; Kits</a>
+      <a href="amplificacion.html">Alquiler Audiovisual</a>
+      <a href="armenia.html">Cobertura Armenia &amp; Garantía</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="cat-tag">Stock seleccionado · Armenia, Quindío</span>
+        <h1>Catálogo de Portátiles y Accesorios</h1>
+        <p>Precios en pesos colombianos (COP) ajustados frente a tiendas locales y grandes superficies de Armenia.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="controls">
+          <div class="filter-pills" id="categoryPills">
+            <button class="pill active" data-category="all" type="button">Todos</button>
+            <button class="pill" data-category="Portátiles" type="button">Portátiles</button>
+            <button class="pill" data-category="Estación de Trabajo" type="button">Estación de Trabajo</button>
+            <button class="pill" data-category="Conectividad" type="button">Conectividad</button>
+            <button class="pill" data-category="Energía & Carga" type="button">Energía &amp; Carga</button>
+            <button class="pill" data-category="Audio & Movilidad" type="button">Audio &amp; Movilidad</button>
+            <button class="pill" data-category="Upgrades SSD" type="button">Upgrades SSD</button>
+          </div>
+
+          <div class="search-sort">
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Buscar por marca o producto (ej. ThinkPad, Ugreen, Logitech, Buds, SSD...)"
+              aria-label="Buscar productos"
+            />
+            <select id="sortSelect" class="sort-select" aria-label="Ordenar productos">
+              <option value="featured">Ordenar: Más populares</option>
+              <option value="price-asc">Precio: Menor a mayor</option>
+              <option value="price-desc">Precio: Mayor a menor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>KIRMA-TECH · kirma-tech.lat</strong>
+        <p>Armenia, Quindío, Colombia · Portátiles, Accesorios &amp; Alquiler Audiovisual</p>
+        <p>WhatsApp directo: <a href="https://wa.me/573212257107" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;">+57 321 225 7107</a></p>
+      </div>
+      <div>
+        <strong>Medios de pago</strong>
+        <p>Nequi · Daviplata · Bancolombia · Efectivo contra entrega en Armenia</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Tu Pedido KIRMA-TECH</h3>
+      <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Cerrar pedido">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <label for="deliverySelect" style="font-size:0.82rem;color:var(--text-muted);">Modalidad de entrega</label>
+      <select id="deliverySelect" class="delivery-select">
+        <option value="Domicilio en Armenia (Pago contra entrega / Nequi)">Domicilio en Armenia (Contra entrega / Nequi)</option>
+        <option value="Recoger en punto acordado - Armenia">Recoger en punto acordado - Armenia</option>
+        <option value="Envío nacional (Eje Cafetero / Colombia)">Envío nacional (Eje Cafetero / Colombia)</option>
+      </select>
+      <div class="total-row">
+        <span>Total estimado</span>
+        <span id="cartTotal">$0</span>
+      </div>
+      <button class="btn btn-accent" id="whatsappBtn" type="button">Enviar pedido por WhatsApp</button>
+      <button class="btn btn-secondary btn-sm" id="clearCartBtn" type="button">Vaciar pedido</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
