@@ -194,7 +194,7 @@ const RENTALS = [
   {
     id: "alquiler-capacitacion",
     name: "Kit Capacitación / Sala de Juntas",
-    price: 115000,
+    price: 120000,
     badge: "Recinto cerrado · Hasta 40 personas",
     unit: "Por jornada en Armenia",
     image: "assets/products/cabina-activa.jpg",
