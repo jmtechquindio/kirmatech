@@ -84,9 +84,9 @@
         <div class="quote-box" id="cotizadorEvento" style="margin-top: 0;">
           <div class="quote-head">
             <div>
-              <span class="badge-hot">Sugerencia inmediata</span>
+              <span class="badge-hot">Base: Proyector Video Beam HD</span>
               <h3>¿Cuál es tu presupuesto?</h3>
-              <p>Escribe cuánto tienes destinado y te sugerimos el montaje ideal.</p>
+              <p>Elige un presupuesto para ver nuestra sugerencia o ajusta telón, sonido y micrófonos.</p>
             </div>
           </div>
 
@@ -107,12 +107,30 @@
               </div>
 
               <div class="field">
-                <label for="bEventType">Tipo de evento</label>
-                <select id="bEventType" class="delivery-select">
-                  <option value="Capacitación">Capacitación</option>
-                  <option value="Conferencia" selected>Conferencia</option>
-                  <option value="Asamblea">Asamblea</option>
-                  <option value="Reunión">Reunión</option>
+                <label for="bScreen">Telón de proyección</label>
+                <select id="bScreen" class="delivery-select">
+                  <option value="0" data-label="Sin telón">Sin telón ($0)</option>
+                  <option value="35000" data-label="Con telón con trípode" selected>Con telón trípode (+$35.000)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="bAudio">Sonido (recinto cerrado)</label>
+                <select id="bAudio" class="delivery-select">
+                  <option value="0" data-label="Sin sonido">Sin sonido ($0)</option>
+                  <option value="50000" data-label="Con parlante portable">Con parlante portable (+$50.000)</option>
+                  <option value="85000" data-label="Con 1 cabina activa + trípode" selected>Con cabina activa (+$85.000)</option>
+                  <option value="160000" data-label="Con 2 cabinas activas + consola">Con 2 cabinas + consola (+$160.000)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="bMic">Micrófonos</label>
+                <select id="bMic" class="delivery-select">
+                  <option value="0" data-label="Sin micrófonos">Sin micrófonos ($0)</option>
+                  <option value="15000" data-label="Micrófono alámbrico">Micrófono alámbrico (+$15.000)</option>
+                  <option value="25000" data-label="Micrófono inalámbrico" selected>Micrófono inalámbrico (+$25.000)</option>
+                  <option value="35000" data-label="Micrófono de solapa">Micrófono de solapa (+$35.000)</option>
                 </select>
               </div>
             </div>
@@ -129,8 +147,8 @@
 
             <div class="quote-result" id="budgetResult">
               <div>
-                <span class="quote-result-label" id="budgetTierLabel">Sugerencia para tu evento</span>
-                <strong class="quote-result-price" id="budgetTierTitle">Kit Conferencia Completo</strong>
+                <span class="quote-result-label" id="budgetTierLabel">Base: Proyector + opciones</span>
+                <strong class="quote-result-price" id="budgetTierTitle">$260.000</strong>
                 <div class="budget-thumbs" id="budgetTierImages"></div>
                 <ul class="kit-list" id="budgetTierItems" style="margin:0.5rem 0 0.65rem;"></ul>
                 <p class="quote-result-note" id="budgetTierNote"></p>

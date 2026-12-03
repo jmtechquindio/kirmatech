@@ -602,89 +602,38 @@ document.getElementById("sortSelect")?.addEventListener("change", (e) => {
   renderProducts();
 });
 
-function recommendByBudget(amount) {
+const BASE_PROJECTOR_PRICE = 115000;
+
+function applyBudgetPresetToSelects(amount, screenEl, audioEl, micEl) {
   if (amount < 150000) {
-    return {
-      label: "Presupuesto base sugerido: $150.000",
-      title: "Solo Proyector (Video Beam HD)",
-      images: ["assets/products/proyector-epson.jpg"],
-      items: [
-        "Proyector (Video Beam) listo para conectar por HDMI",
-        "Por $150.000 completas el Kit Básico con Telón incluido",
-        "Audio opcional según el tamaño del salón"
-      ],
-      note: "Escríbenos por WhatsApp para confirmar disponibilidad en Armenia."
-    };
+    screenEl.value = "0";
+    audioEl.value = "0";
+    micEl.value = "0";
+  } else if (amount < 200000) {
+    screenEl.value = "35000";
+    audioEl.value = "0";
+    micEl.value = "0";
+  } else if (amount < 250000) {
+    screenEl.value = "35000";
+    audioEl.value = "50000";
+    micEl.value = "0";
+  } else if (amount < 350000) {
+    screenEl.value = "35000";
+    audioEl.value = "85000";
+    micEl.value = "25000";
+  } else {
+    screenEl.value = "35000";
+    audioEl.value = "160000";
+    micEl.value = "35000";
   }
-  if (amount < 200000) {
-    return {
-      label: `Con ${formatCOP(amount)} te alcanza para:`,
-      title: "Kit Básico: Proyector + Telón con trípode",
-      images: ["assets/products/proyector-epson.jpg", "assets/products/telon.webp"],
-      items: [
-        "Proyector (Video Beam HD) + cableado HDMI",
-        "Telón con trípode para recinto cerrado",
-        "Audio opcional (parlante portable + micrófono desde $200.000)"
-      ],
-      note: "La opción más práctica para presentaciones, capacitaciones y juntas donde ya hay buena acústica."
-    };
-  }
-  if (amount < 250000) {
-    return {
-      label: `Con ${formatCOP(amount)} te alcanza para:`,
-      title: "Kit Proyección + Audio Opcional Básico",
-      images: ["assets/products/proyector-epson.jpg", "assets/products/telon.webp", "assets/products/cabina-activa.png"],
-      items: [
-        "Proyector (Video Beam HD) + Telón con trípode",
-        "1 Parlante portable para refuerzo de audio en sala cerrada",
-        "1 Micrófono alámbrico o inalámbrico opcional"
-      ],
-      note: "Ideal para capacitaciones y charlas de hasta 40 personas en Armenia."
-    };
-  }
-  if (amount < 350000) {
-    return {
-      label: `Con ${formatCOP(amount)} te alcanza para:`,
-      title: "Kit Conferencia Completo (Proyección + Sonido)",
-      images: ["assets/products/proyector-epson.jpg", "assets/products/telon.webp", "assets/products/cabina-activa.png", "assets/products/microfono.jpg"],
-      items: [
-        "Proyector (Video Beam HD) + Telón con trípode",
-        "1 Cabina activa con trípode para recinto cerrado",
-        "1 Micrófono inalámbrico de mano o de solapa (lavalier)"
-      ],
-      note: "Recomendado para conferencias y presentaciones de 40 a 80 personas."
-    };
-  }
-  if (amount < 500000) {
-    return {
-      label: `Con ${formatCOP(amount)} te alcanza para:`,
-      title: "Kit Asamblea / Auditorio Completo (80–200 personas)",
-      images: ["assets/products/proyector-epson.jpg", "assets/products/telon.webp", "assets/products/cabina-activa.png", "assets/products/microfono.jpg"],
-      items: [
-        "Proyector (Video Beam) + Telón con trípode",
-        "2 Cabinas activas + consola mezcladora para claridad de voz",
-        "2 Micrófonos (inalámbricos de mano / solapa / alámbrico para público)"
-      ],
-      note: "Ideal para asambleas de copropietarios, colegios e instituciones."
-    };
-  }
-  return {
-    label: `Con ${formatCOP(amount)} te alcanza para:`,
-    title: "Montaje Institucional Full + Operador Técnico Presencial",
-    images: ["assets/products/proyector-epson.jpg", "assets/products/telon.webp", "assets/products/cabina-activa.png", "assets/products/microfono.jpg", "assets/products/thinkpad-t480.jpg"],
-    items: [
-      "Proyector (Video Beam) + Telón con trípode + Portátil de apoyo",
-      "2 Cabinas activas + consola + hasta 3 micrófonos (solapa y mano)",
-      "Operador técnico presencial durante toda la jornada del evento"
-    ],
-    note: "Cobertura completa sin preocupaciones técnicas en Armenia y municipios cercanos del Quindío."
-  };
 }
 
 const budgetForm = document.getElementById("budgetForm");
 if (budgetForm) {
   const amountEl = document.getElementById("bAmount");
-  const eventTypeEl = document.getElementById("bEventType");
+  const screenEl = document.getElementById("bScreen");
+  const audioEl = document.getElementById("bAudio");
+  const micEl = document.getElementById("bMic");
   const labelEl = document.getElementById("budgetTierLabel");
   const titleEl = document.getElementById("budgetTierTitle");
   const imagesEl = document.getElementById("budgetTierImages");
@@ -693,30 +642,51 @@ if (budgetForm) {
   const scheduleBtn = document.getElementById("scheduleBudgetBtn");
   const presets = document.getElementById("budgetPresets");
 
-  const updateBudgetUI = () => {
-    const amount = Math.max(0, Number(amountEl.value) || 0);
-    const rec = recommendByBudget(amount);
+  const renderConfig = () => {
+    const budget = Math.max(0, Number(amountEl.value) || 0);
+    const screenVal = Number(screenEl.value);
+    const audioVal = Number(audioEl.value);
+    const micVal = Number(micEl.value);
+    const total = BASE_PROJECTOR_PRICE + screenVal + audioVal + micVal;
 
-    labelEl.textContent = rec.label;
-    titleEl.textContent = rec.title;
-    if (imagesEl && rec.images) {
-      imagesEl.innerHTML = rec.images
-        .map((src) => `<div class="budget-thumb"><img src="${src}" alt="${rec.title}" loading="lazy" /></div>`)
+    const screenLabel = screenEl.selectedOptions[0].dataset.label;
+    const audioLabel = audioEl.selectedOptions[0].dataset.label;
+    const micLabel = micEl.selectedOptions[0].dataset.label;
+
+    const thumbs = ["assets/products/proyector-epson.jpg"];
+    if (screenVal > 0) thumbs.push("assets/products/telon.webp");
+    if (audioVal > 0) thumbs.push("assets/products/cabina-activa.png");
+    if (micVal > 0) thumbs.push("assets/products/microfono.jpg");
+
+    labelEl.textContent = `Sugerencia armada (Presupuesto ref: ${formatCOP(budget)})`;
+    titleEl.textContent = `Estimado: ${formatCOP(total)}`;
+    if (imagesEl) {
+      imagesEl.innerHTML = thumbs
+        .map((src) => `<div class="budget-thumb"><img src="${src}" alt="Equipo audiovisual" loading="lazy" /></div>`)
         .join("");
     }
-    itemsEl.innerHTML = rec.items.map((item) => `<li>${item}</li>`).join("");
-    noteEl.textContent = rec.note;
+
+    const listItems = [
+      `Base incluida: Proyector Video Beam HD (${formatCOP(BASE_PROJECTOR_PRICE)})`,
+      screenLabel,
+      audioLabel,
+      micLabel
+    ];
+    itemsEl.innerHTML = listItems.map((item) => `<li>${item}</li>`).join("");
+
+    noteEl.textContent =
+      total > budget && budget > 0
+        ? `Esta configuración suma ${formatCOP(total)}. Puedes quitar algún opcional o ajustar en WhatsApp.`
+        : "Instalación y prueba en recinto cerrado en Armenia (sujeto a disponibilidad).";
 
     const msgLines = [
-      "Hola KIRMA-TECH, cuento con este presupuesto para mi evento (recinto cerrado):",
+      "Hola KIRMA-TECH, quiero agendar este servicio audiovisual (recinto cerrado):",
       "",
-      `• Presupuesto: ${formatCOP(amount)}`,
-      `• Tipo de evento: ${eventTypeEl.value}`,
-      `• Sugerencia web: ${rec.title}`,
+      ...listItems.map((i) => `• ${i}`),
       "",
-      "¿Me confirmas disponibilidad para agendar?"
+      `Presupuesto aproximado: ${formatCOP(budget)}`,
+      `Total configuración: ${formatCOP(total)}`
     ];
-
     scheduleBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgLines.join("\n"))}`;
   };
 
@@ -725,19 +695,27 @@ if (budgetForm) {
     if (!btn) return;
     presets.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
     btn.classList.add("active");
-    amountEl.value = btn.dataset.budget;
-    updateBudgetUI();
+    const val = Number(btn.dataset.budget);
+    amountEl.value = val;
+    applyBudgetPresetToSelects(val, screenEl, audioEl, micEl);
+    renderConfig();
   });
+
+  amountEl.addEventListener("input", () => {
+    const val = Math.max(0, Number(amountEl.value) || 0);
+    applyBudgetPresetToSelects(val, screenEl, audioEl, micEl);
+    renderConfig();
+  });
+
+  [screenEl, audioEl, micEl].forEach((el) => el.addEventListener("change", renderConfig));
 
   budgetForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    updateBudgetUI();
+    renderConfig();
   });
 
-  budgetForm.addEventListener("input", updateBudgetUI);
-  budgetForm.addEventListener("change", updateBudgetUI);
-
-  updateBudgetUI();
+  applyBudgetPresetToSelects(Number(amountEl.value) || 250000, screenEl, audioEl, micEl);
+  renderConfig();
 }
 
 // Botón flotante de WhatsApp en todas las páginas
