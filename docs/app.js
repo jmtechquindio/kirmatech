@@ -610,20 +610,24 @@ function applyBudgetPresetToSelects(amount, screenEl, audioEl, micEl) {
     audioEl.value = "0";
     micEl.value = "0";
   } else if (amount < 200000) {
-    screenEl.value = "35000";
+    screenEl.value = "30000";
     audioEl.value = "0";
     micEl.value = "0";
   } else if (amount < 250000) {
-    screenEl.value = "35000";
+    screenEl.value = "30000";
     audioEl.value = "50000";
     micEl.value = "0";
   } else if (amount < 350000) {
-    screenEl.value = "35000";
-    audioEl.value = "85000";
+    screenEl.value = "30000";
+    audioEl.value = "75000";
     micEl.value = "25000";
+  } else if (amount < 500000) {
+    screenEl.value = "30000";
+    audioEl.value = "165000";
+    micEl.value = "35000";
   } else {
-    screenEl.value = "35000";
-    audioEl.value = "160000";
+    screenEl.value = "30000";
+    audioEl.value = "315000";
     micEl.value = "35000";
   }
 }
