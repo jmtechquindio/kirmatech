@@ -726,6 +726,28 @@ if (budgetForm) {
   renderConfig();
 }
 
+const techForm = document.getElementById("techForm");
+if (techForm) {
+  const deviceEl = document.getElementById("tDevice");
+  const serviceEl = document.getElementById("tService");
+  const techBtn = document.getElementById("techWaBtn");
+
+  const updateTechLink = () => {
+    const msg = [
+      "Hola KIRMA-TECH, necesito servicio técnico en Armenia:",
+      "",
+      `• Equipo: ${deviceEl.value}`,
+      `• Servicio: ${serviceEl.value}`,
+      "",
+      "¿Cuál es la disponibilidad para revisarlo?"
+    ].join("\n");
+    techBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  };
+
+  [deviceEl, serviceEl].forEach((el) => el?.addEventListener("change", updateTechLink));
+  updateTechLink();
+}
+
 // Botón flotante de WhatsApp en todas las páginas
 (function injectWhatsAppFloat() {
   if (document.querySelector(".wa-float")) return;
