@@ -1333,6 +1333,45 @@ select {
   letter-spacing: 0.04em;
 }
 
+/* Regenerative Philosophy Strip */
+.regen-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+}
+
+.regen-card {
+  background: linear-gradient(160deg, rgba(34, 197, 94, 0.07), rgba(0, 163, 255, 0.04));
+  border: 1px solid rgba(34, 197, 94, 0.24);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.regen-card .mono-tag {
+  color: var(--lime);
+}
+
+.regen-card h3 {
+  font-family: var(--font-display);
+  margin: 0.15rem 0 0.2rem;
+  font-size: 1.12rem;
+}
+
+.regen-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+@media (max-width: 860px) {
+  .regen-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .breadcrumb {
   display: flex;
   align-items: center;
