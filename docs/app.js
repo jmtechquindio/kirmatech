@@ -803,3 +803,77 @@ document.addEventListener("pointermove", (e) => {
   target.style.setProperty("--mx", `${e.clientX - rect.left}px`);
   target.style.setProperty("--my", `${e.clientY - rect.top}px`);
 });
+
+// Interactive 3D Hero Showcase
+(function initHeroShowcase() {
+  const card = document.getElementById("heroShowcaseCard");
+  const tabs = document.getElementById("showcaseTabs");
+  if (!card || !tabs) return;
+
+  const items = {
+    laptop: {
+      img: "assets/products/thinkpad-t480.png",
+      title: "Lenovo ThinkPad T480 / T490",
+      desc: "Reacondicionado empresarial · 16GB RAM · SSD 512GB NVMe",
+      price: "$1.150.000",
+      tag: "GARANTÍA LOCAL"
+    },
+    hub: {
+      img: "assets/products/ugreen-5en1.png",
+      title: "Hub USB-C Ugreen 5 en 1",
+      desc: "HDMI 4K · 3x USB 3.0 · Power Delivery 100W",
+      price: "$95.000",
+      tag: "ENTREGA HOY"
+    },
+    av: {
+      img: "assets/products/proyector-epson.jpg",
+      title: "Proyector HD + Telón Trípode",
+      desc: "Alquiler recinto cerrado · Audio y micrófonos opcionales",
+      price: "Desde $120.000",
+      tag: "ARMENIA Y QUINDÍO"
+    },
+    ssd: {
+      img: "assets/products/kingston-nv3.jpg",
+      title: "Upgrade SSD Kingston 500GB",
+      desc: "Multiplica la velocidad de tu equipo · Menos basura electrónica",
+      price: "$259.000",
+      tag: "RENUEVA TU PC"
+    }
+  };
+
+  const imgEl = document.getElementById("showcaseImg");
+  const titleEl = document.getElementById("showcaseTitle");
+  const descEl = document.getElementById("showcaseDesc");
+  const priceEl = document.getElementById("showcasePrice");
+  const tagEl = document.getElementById("showcaseTag");
+
+  tabs.addEventListener("click", (e) => {
+    const btn = e.target.closest(".showcase-tab");
+    if (!btn) return;
+    const data = items[btn.dataset.tab];
+    if (!data) return;
+    tabs.querySelectorAll(".showcase-tab").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    imgEl.style.opacity = "0";
+    setTimeout(() => {
+      imgEl.src = data.img;
+      imgEl.alt = data.title;
+      titleEl.textContent = data.title;
+      descEl.textContent = data.desc;
+      priceEl.textContent = data.price;
+      tagEl.textContent = data.tag;
+      imgEl.style.opacity = "1";
+    }, 120);
+  });
+
+  card.addEventListener("pointermove", (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 9}deg)`;
+  });
+
+  card.addEventListener("pointerleave", () => {
+    card.style.transform = "rotateY(0deg) rotateX(0deg)";
+  });
+})();
