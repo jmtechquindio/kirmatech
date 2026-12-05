@@ -794,3 +794,12 @@ renderCart();
     observer.observe(el);
   });
 })();
+
+// Cursor Spotlight sobre tarjetas Bento y Catálogo
+document.addEventListener("pointermove", (e) => {
+  const target = e.target.closest(".card, .hub-card");
+  if (!target) return;
+  const rect = target.getBoundingClientRect();
+  target.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+  target.style.setProperty("--my", `${e.clientY - rect.top}px`);
+});
