@@ -340,6 +340,10 @@ function renderFeatured() {
   const featuredIds = ["thinkpad-t480-i5", "ugreen-hub-5en1", "xiaomi-buds-play", "1hora-pb-20k"];
   const list = featuredIds.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
   grid.innerHTML = list.map(renderCardHTML).join("");
+  grid.querySelectorAll(".card").forEach((el, idx) => {
+    el.classList.add("card-enter");
+    el.style.animationDelay = `${Math.min(idx * 40, 240)}ms`;
+  });
   bindAddButtons(grid);
 }
 
@@ -384,6 +388,10 @@ function renderProducts() {
   }
 
   grid.innerHTML = list.map(renderCardHTML).join("");
+  grid.querySelectorAll(".card").forEach((el, idx) => {
+    el.classList.add("card-enter");
+    el.style.animationDelay = `${Math.min(idx * 40, 240)}ms`;
+  });
   bindAddButtons(grid);
 }
 
@@ -768,7 +776,7 @@ renderCart();
 
 // Motion Graphics: Scroll Reveal con IntersectionObserver
 (function initScrollReveal() {
-  const targets = document.querySelectorAll(".card, .kit-card, .hub-card, .benefit, .av-item, .quote-box");
+  const targets = document.querySelectorAll(".card, .kit-card, .hub-card, .benefit, .av-item, .quote-box, .regen-pillar");
   if (!targets.length) return;
 
   if (!("IntersectionObserver" in window)) {
