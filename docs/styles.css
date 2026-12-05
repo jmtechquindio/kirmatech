@@ -127,33 +127,33 @@ select {
 }
 
 .brand-mark {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 68px;
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
-  padding: 4px;
-  overflow: hidden;
-  box-shadow: 0 6px 20px rgba(0, 153, 255, 0.25);
+  background: transparent;
+  padding: 0;
+  overflow: visible;
 }
 
 .brand-mark img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 4px 12px rgba(0, 153, 255, 0.28));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
 }
 
 .brand:hover .brand-mark img {
-  transform: scale(1.08) rotate(-3deg);
+  transform: scale(1.08) rotate(-2deg);
+  filter: drop-shadow(0 6px 18px rgba(34, 197, 94, 0.35));
 }
 
 .brand-text strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.04rem;
+  font-size: 1.15rem;
   letter-spacing: 0.06em;
 }
 
