@@ -1568,32 +1568,5 @@ select {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.hero-stage .eyebrow,
-.hero-stage h1,
-.hero-stage .hero-lead,
-.hero-stage .hero-actions,
-.hero-stage .hero-metrics,
-.hero-stage .showcase-3d,
-.page-hero h1,
-.page-hero p {
-  animation: fadeUp 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-stage h1 { animation-delay: 0.06s; }
-.hero-stage .hero-lead { animation-delay: 0.12s; }
-.hero-stage .hero-actions { animation-delay: 0.18s; }
-.hero-stage .hero-metrics { animation-delay: 0.24s; }
-.hero-stage .showcase-3d { animation-delay: 0.16s; }
-.page-hero p { animation-delay: 0.08s; }
-
-.card-enter {
-  animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.reveal { opacity: 1; transform: none; }
+  .reveal { opacity: 1; transform: none; }
 }
