@@ -756,6 +756,32 @@ if (techForm) {
   updateTechLink();
 }
 
+const pubForm = document.getElementById("pubForm");
+if (pubForm) {
+  const serviceEl = document.getElementById("pService");
+  const sizeEl = document.getElementById("pSize");
+  const designEl = document.getElementById("pDesign");
+  const pubBtn = document.getElementById("pubWaBtn");
+
+  const updatePubLink = () => {
+    const sizeVal = sizeEl.value.trim();
+    const msg = [
+      "Hola KIRMA-TECH, quiero cotizar un proyecto de Publicidad en Armenia:",
+      "",
+      `• Servicio: ${serviceEl.value}`,
+      sizeVal ? `• Medidas / Cantidad: ${sizeVal}` : null,
+      `• Diseño: ${designEl.value}`
+    ]
+      .filter(Boolean)
+      .join("\n");
+    pubBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  };
+
+  [serviceEl, designEl].forEach((el) => el?.addEventListener("change", updatePubLink));
+  sizeEl?.addEventListener("input", updatePubLink);
+  updatePubLink();
+}
+
 // Botón flotante de WhatsApp en todas las páginas
 (function injectWhatsAppFloat() {
   if (document.querySelector(".wa-float")) return;
