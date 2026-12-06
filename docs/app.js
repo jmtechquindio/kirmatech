@@ -790,6 +790,7 @@ if (pubForm) {
   a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola KIRMA-TECH, necesito información sobre sus productos o servicios en Armenia.")}`;
   a.target = "_blank";
   a.rel = "noopener noreferrer";
+  a.setAttribute("aria-label", "WhatsApp directo KIRMA-TECH 321 225 7107");
   a.textContent = "WhatsApp · 321 225 7107";
   document.body.appendChild(a);
 })();
